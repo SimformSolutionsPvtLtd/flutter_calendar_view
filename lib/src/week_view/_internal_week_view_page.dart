@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../components/_internal_components.dart';
@@ -176,7 +176,7 @@ class InternalWeekViewPage<T extends Object?> extends StatefulWidget {
 
   /// A single page for week view.
   const InternalWeekViewPage({
-    Key? key,
+    super.key,
     required this.showVerticalLine,
     required this.weekTitleHeight,
     required this.weekDayBuilder,
@@ -227,7 +227,7 @@ class InternalWeekViewPage<T extends Object?> extends StatefulWidget {
     this.lastScrollOffset = 0.0,
     this.keepScrollOffset = false,
     this.showMidnightHour = false,
-  }) : super(key: key);
+  });
 
   @override
   _InternalWeekViewPageState<T> createState() =>
@@ -258,7 +258,8 @@ class _InternalWeekViewPageState<T extends Object?>
       final currentOffset = scrollController.hasClients
           ? scrollController.offset
           : widget.lastScrollOffset;
-      final scaledOffset = currentOffset *
+      final scaledOffset =
+          currentOffset *
           widget.heightPerMinute /
           (oldWidget.heightPerMinute > 0 ? oldWidget.heightPerMinute : 1.0);
       scrollController.prepareZoomJump(scaledOffset);
@@ -305,53 +306,46 @@ class _InternalWeekViewPageState<T extends Object?>
         child: Row(
           children: [
             // Generate a column for each visible day
-            ...List.generate(
-              filteredDates.length,
-              (dayIndex) {
-                final dayDate = filteredDates[dayIndex];
-                final dayStart = DateTime(
-                  dayDate.year,
-                  dayDate.month,
-                  dayDate.day,
-                  widget.startHour,
+            ...List.generate(filteredDates.length, (dayIndex) {
+              final dayDate = filteredDates[dayIndex];
+              final dayStart = DateTime(
+                dayDate.year,
+                dayDate.month,
+                dayDate.day,
+                widget.startHour,
+              );
+
+              final slotDuration = Duration(minutes: slotMinutes);
+              // Generate a list of colors for each time slot of this day
+              final slotColors = List<Color>.generate(totalSlots, (slotIndex) {
+                // Calculate the start time adn end time of this slot
+                final slotStartTime = dayStart.add(slotDuration * slotIndex);
+                final slotEndTime = slotStartTime.add(slotDuration);
+
+                // Query the color builder to get the background color for this slot
+                return widget.timeSlotColorBuilder!(
+                  dayDate,
+                  slotStartTime,
+                  slotEndTime,
+                  slotIndex,
                 );
+              });
 
-                final slotDuration = Duration(minutes: slotMinutes);
-                // Generate a list of colors for each time slot of this day
-                final slotColors = List<Color>.generate(
-                  totalSlots,
-                  (slotIndex) {
-                    // Calculate the start time adn end time of this slot
-                    final slotStartTime =
-                        dayStart.add(slotDuration * slotIndex);
-                    final slotEndTime = slotStartTime.add(slotDuration);
-
-                    // Query the color builder to get the background color for this slot
-                    return widget.timeSlotColorBuilder!(
-                      dayDate,
-                      slotStartTime,
-                      slotEndTime,
-                      slotIndex,
-                    );
-                  },
-                );
-
-                return ClipRect(
-                  child: SizedBox(
-                    width: widget.weekTitleWidth,
-                    height: widget.height,
-                    child: RepaintBoundary(
-                      child: CustomPaint(
-                        painter: TimeSlotBackgroundPainter(
-                          heightPerSlot: heightPerSlot,
-                          slotColors: slotColors,
-                        ),
+              return ClipRect(
+                child: SizedBox(
+                  width: widget.weekTitleWidth,
+                  height: widget.height,
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: TimeSlotBackgroundPainter(
+                        heightPerSlot: heightPerSlot,
+                        slotColors: slotColors,
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            }),
           ],
         ),
       ),
@@ -383,7 +377,8 @@ class _InternalWeekViewPageState<T extends Object?>
                 children: [
                   SizedBox(
                     height: widget.weekTitleHeight,
-                    width: widget.timeLineWidth +
+                    width:
+                        widget.timeLineWidth +
                         widget.hourIndicatorSettings.offset,
                     child: widget.weekNumberBuilder.call(filteredDates[0]),
                   ),
@@ -392,11 +387,9 @@ class _InternalWeekViewPageState<T extends Object?>
                     (index) => SizedBox(
                       height: widget.weekTitleHeight,
                       width: widget.weekTitleWidth,
-                      child: widget.weekDayBuilder(
-                        filteredDates[index],
-                      ),
+                      child: widget.weekDayBuilder(filteredDates[index]),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -413,17 +406,15 @@ class _InternalWeekViewPageState<T extends Object?>
             child: Container(
               decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(
-                    color: themeColor.borderColor,
-                    width: 2,
-                  ),
+                  bottom: BorderSide(color: themeColor.borderColor, width: 2),
                 ),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: widget.timeLineWidth +
+                    width:
+                        widget.timeLineWidth +
                         widget.hourIndicatorSettings.offset,
                     child: widget.fullDayHeaderTitle.isNotEmpty
                         ? Padding(
@@ -442,22 +433,20 @@ class _InternalWeekViewPageState<T extends Object?>
                           )
                         : SizedBox.shrink(),
                   ),
-                  ...List.generate(
-                    filteredDates.length,
-                    (index) {
-                      final fullDayEventList = widget.controller
-                          .getFullDayEvent(filteredDates[index]);
-                      return Container(
-                        width: widget.weekTitleWidth,
-                        child: fullDayEventList.isEmpty
-                            ? null
-                            : widget.fullDayEventBuilder.call(
-                                fullDayEventList,
-                                widget.dates[index],
-                              ),
-                      );
-                    },
-                  )
+                  ...List.generate(filteredDates.length, (index) {
+                    final fullDayEventList = widget.controller.getFullDayEvent(
+                      filteredDates[index],
+                    );
+                    return Container(
+                      width: widget.weekTitleWidth,
+                      child: fullDayEventList.isEmpty
+                          ? null
+                          : widget.fullDayEventBuilder.call(
+                              fullDayEventList,
+                              widget.dates[index],
+                            ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -465,9 +454,8 @@ class _InternalWeekViewPageState<T extends Object?>
           Expanded(
             // Fix to ===> scroll controller exception
             child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context).copyWith(
-                scrollbars: widget.keepScrollOffset,
-              ),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: widget.keepScrollOffset),
               child: SingleChildScrollView(
                 controller: widget.keepScrollOffset
                     ? scrollController
@@ -505,7 +493,8 @@ class _InternalWeekViewPageState<T extends Object?>
                           painter: HalfHourLinePainter(
                             lineColor: widget.halfHourIndicatorSettings.color,
                             lineHeight: widget.halfHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.halfHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -528,7 +517,8 @@ class _InternalWeekViewPageState<T extends Object?>
                                 widget.quarterHourIndicatorSettings.color,
                             lineHeight:
                                 widget.quarterHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.quarterHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -536,7 +526,8 @@ class _InternalWeekViewPageState<T extends Object?>
                             dashWidth:
                                 widget.quarterHourIndicatorSettings.dashWidth,
                             dashSpaceWidth: widget
-                                .quarterHourIndicatorSettings.dashSpaceWidth,
+                                .quarterHourIndicatorSettings
+                                .dashSpaceWidth,
                             textDirection: direction,
                           ),
                         ),
@@ -562,14 +553,14 @@ class _InternalWeekViewPageState<T extends Object?>
                                           border: Border(
                                             right:
                                                 direction == TextDirection.ltr
-                                                    ? BorderSide(
-                                                        color: themeColor
-                                                            .verticalLinesColor,
-                                                        width: widget
-                                                            .hourIndicatorSettings
-                                                            .height,
-                                                      )
-                                                    : BorderSide.none,
+                                                ? BorderSide(
+                                                    color: themeColor
+                                                        .verticalLinesColor,
+                                                    width: widget
+                                                        .hourIndicatorSettings
+                                                        .height,
+                                                  )
+                                                : BorderSide.none,
                                             left: direction == TextDirection.rtl
                                                 ? BorderSide(
                                                     color: themeColor
@@ -606,18 +597,20 @@ class _InternalWeekViewPageState<T extends Object?>
                                         scrollNotifier:
                                             widget.scrollConfiguration,
                                         startHour: widget.startHour,
-                                        events:
-                                            widget.controller.getEventsOnDay(
-                                          filteredDates[index],
-                                          includeFullDayEvents: false,
-                                        ),
+                                        events: widget.controller
+                                            .getEventsOnDay(
+                                              filteredDates[index],
+                                              includeFullDayEvents: false,
+                                            ),
                                         heightPerMinute: widget.heightPerMinute,
                                         endHour: widget.endHour,
                                       ),
-                                      if (widget.liveTimeIndicatorSettings
+                                      if (widget
+                                                  .liveTimeIndicatorSettings
                                                   .height >
                                               0 &&
-                                          widget.liveTimeIndicatorSettings
+                                          widget
+                                              .liveTimeIndicatorSettings
                                               .onlyShowToday)
                                         LiveTimeIndicator(
                                           liveTimeIndicatorSettings:
@@ -637,7 +630,7 @@ class _InternalWeekViewPageState<T extends Object?>
                                     ],
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ),
@@ -648,8 +641,9 @@ class _InternalWeekViewPageState<T extends Object?>
                         height: widget.height,
                         timeLineOffset: widget.timeLineOffset,
                         timeLineBuilder: widget.timeLineBuilder,
-                        pageDate:
-                            filteredDates.isEmpty ? null : filteredDates.first,
+                        pageDate: filteredDates.isEmpty
+                            ? null
+                            : filteredDates.first,
                         startHour: widget.startHour,
                         showHalfHours: widget.showHalfHours,
                         showQuarterHours: widget.showQuarterHours,

@@ -6,15 +6,20 @@ void main() {
     final controller = EventController();
 
     final now = DateTime.now();
-    controller.add(CalendarEventData<String>(
+    controller.add(
+      CalendarEventData<String>(
         title: 'none',
         date: now,
         startTime: now,
-        endTime: now.add(Duration(hours: 1))));
-    controller.add(CalendarEventData<String>(
-      title: 'All Day',
-      date: DateTime.now().withoutTime,
-    ));
+        endTime: now.add(Duration(hours: 1)),
+      ),
+    );
+    controller.add(
+      CalendarEventData<String>(
+        title: 'All Day',
+        date: DateTime.now().withoutTime,
+      ),
+    );
 
     expect(controller.getFullDayEvent(now).length, equals(1));
     expect(controller.getEventsOnDay(now).length, equals(2));

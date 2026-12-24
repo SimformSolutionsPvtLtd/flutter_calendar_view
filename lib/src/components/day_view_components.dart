@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 
@@ -39,7 +39,7 @@ class RoundedEventTile extends StatelessWidget {
 
   /// This is default tile to display in day view.
   const RoundedEventTile({
-    Key? key,
+    super.key,
     required this.title,
     this.padding = EdgeInsets.zero,
     this.margin = EdgeInsets.zero,
@@ -49,7 +49,7 @@ class RoundedEventTile extends StatelessWidget {
     this.backgroundColor = Colors.blue,
     this.titleStyle,
     this.descriptionStyle,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -68,11 +68,9 @@ class RoundedEventTile extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: titleStyle ??
-                    TextStyle(
-                      fontSize: 20,
-                      color: backgroundColor.accent,
-                    ),
+                style:
+                    titleStyle ??
+                    TextStyle(fontSize: 20, color: backgroundColor.accent),
                 softWrap: true,
                 overflow: TextOverflow.fade,
               ),
@@ -83,7 +81,8 @@ class RoundedEventTile extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 15.0),
                 child: Text(
                   description!,
-                  style: descriptionStyle ??
+                  style:
+                      descriptionStyle ??
                       TextStyle(
                         fontSize: 17,
                         color: backgroundColor.accent.withAlpha(200),
@@ -95,11 +94,12 @@ class RoundedEventTile extends StatelessWidget {
             Expanded(
               child: Text(
                 "+${totalEvents - 1} ${PackageStrings.currentLocale.more}",
-                style: (descriptionStyle ??
-                        TextStyle(
-                          color: backgroundColor.accent.withAlpha(200),
-                        ))
-                    .copyWith(fontSize: 17),
+                style:
+                    (descriptionStyle ??
+                            TextStyle(
+                              color: backgroundColor.accent.withAlpha(200),
+                            ))
+                        .copyWith(fontSize: 17),
               ),
             ),
         ],
@@ -120,11 +120,11 @@ class DefaultTimeLineMark extends StatelessWidget {
 
   /// Time marker for timeline used in week and day view.
   const DefaultTimeLineMark({
-    Key? key,
+    super.key,
     required this.date,
     this.markingStyle,
     this.timeStringBuilder,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -135,8 +135,8 @@ class DefaultTimeLineMark extends StatelessWidget {
     final timeString = (timeStringBuilder != null)
         ? timeStringBuilder!(date)
         : date.minute != 0
-            ? "$localizedHour:$localizedMinute"
-            : "$localizedHour ${date.hour ~/ 12 == 0 ? PackageStrings.currentLocale.am : PackageStrings.currentLocale.pm}";
+        ? "$localizedHour:$localizedMinute"
+        : "$localizedHour ${date.hour ~/ 12 == 0 ? PackageStrings.currentLocale.am : PackageStrings.currentLocale.pm}";
     return Transform.translate(
       offset: Offset(0, -7.5),
       child: Padding(
@@ -156,7 +156,7 @@ class DefaultTimeLineMark extends StatelessWidget {
 /// This class is defined default view of full day event
 class FullDayEventView<T> extends StatelessWidget {
   const FullDayEventView({
-    Key? key,
+    super.key,
     this.boxConstraints = const BoxConstraints(maxHeight: 100),
     required this.events,
     this.padding,
@@ -166,7 +166,7 @@ class FullDayEventView<T> extends StatelessWidget {
     required this.date,
     this.onEventDoubleTap,
     this.onEventLongPress,
-  }) : super(key: key);
+  });
 
   /// Constraints for view
   final BoxConstraints boxConstraints;
@@ -208,19 +208,22 @@ class FullDayEventView<T> extends StatelessWidget {
           onLongPress: onEventLongPress != null
               ? () => onEventLongPress!.call(events, date)
               : null,
-          onTap:
-              onEventTap != null ? () => onEventTap!.call(events, date) : null,
+          onTap: onEventTap != null
+              ? () => onEventTap!.call(events, date)
+              : null,
           onDoubleTap: onEventDoubleTap != null
               ? () => onEventDoubleTap!.call(events, date)
               : null,
-          child: itemView?.call(events[index]) ??
+          child:
+              itemView?.call(events[index]) ??
               Container(
                 margin: const EdgeInsets.all(5.0),
                 padding: const EdgeInsets.all(1.0),
                 height: 24,
                 child: Text(
                   events[index].title,
-                  style: titleStyle ??
+                  style:
+                      titleStyle ??
                       TextStyle(
                         fontSize: 16,
                         color: events[index].color.accent,

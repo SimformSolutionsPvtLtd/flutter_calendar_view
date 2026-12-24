@@ -5,7 +5,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'constants.dart';
 import 'enumerations.dart';
@@ -300,16 +300,8 @@ class QuarterHourLinePainter extends CustomPainter {
       } else {
         final startXPoint = isLtr ? offset : 0.0;
         canvas
-          ..drawLine(
-            Offset(startXPoint, dy1),
-            Offset(endX, dy1),
-            paint,
-          )
-          ..drawLine(
-            Offset(startXPoint, dy2),
-            Offset(endX, dy2),
-            paint,
-          );
+          ..drawLine(Offset(startXPoint, dy1), Offset(endX, dy1), paint)
+          ..drawLine(Offset(startXPoint, dy2), Offset(endX, dy2), paint);
       }
     }
   }
@@ -377,10 +369,7 @@ class TimeSlotBackgroundPainter extends CustomPainter {
       }
 
       paint.color = color;
-      canvas.drawRect(
-        Rect.fromLTWH(0, top, size.width, heightPerSlot),
-        paint,
-      );
+      canvas.drawRect(Rect.fromLTWH(0, top, size.width, heightPerSlot), paint);
       top += heightPerSlot;
     }
   }
@@ -487,15 +476,15 @@ class CurrentTimeLinePainter extends CustomPainter {
 
     if (showTime) {
       TextPainter(
-        textDirection: TextDirection.ltr,
-        text: TextSpan(
-          text: timeString,
-          style: TextStyle(
-            fontSize: 12,
-            color: showTimeBackgroundView ? Colors.white : color,
+          textDirection: TextDirection.ltr,
+          text: TextSpan(
+            text: timeString,
+            style: TextStyle(
+              fontSize: 12,
+              color: showTimeBackgroundView ? Colors.white : color,
+            ),
           ),
-        ),
-      )
+        )
         ..layout()
         ..paint(
           canvas,

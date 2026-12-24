@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../components/_internal_components.dart';
 import '../components/event_scroll_notifier.dart';
@@ -151,7 +151,7 @@ class InternalDayViewPage<T extends Object?> extends StatefulWidget {
 
   /// Defines a single day page.
   const InternalDayViewPage({
-    Key? key,
+    super.key,
     required this.showVerticalLine,
     required this.width,
     required this.date,
@@ -193,7 +193,7 @@ class InternalDayViewPage<T extends Object?> extends StatefulWidget {
     this.lastScrollOffset = 0.0,
     this.keepScrollOffset = false,
     this.showMidnightHour = false,
-  }) : super(key: key);
+  });
 
   @override
   _InternalDayViewPageState<T> createState() => _InternalDayViewPageState<T>();
@@ -220,7 +220,8 @@ class _InternalDayViewPageState<T extends Object?>
       final currentOffset = scrollController.hasClients
           ? scrollController.offset
           : widget.lastScrollOffset;
-      final scaledOffset = currentOffset *
+      final scaledOffset =
+          currentOffset *
           widget.heightPerMinute /
           (oldWidget.heightPerMinute > 0 ? oldWidget.heightPerMinute : 1.0);
       scrollController.prepareZoomJump(scaledOffset);
@@ -262,23 +263,21 @@ class _InternalDayViewPageState<T extends Object?>
     );
     final slotDuration = Duration(minutes: slotMinutes);
     // Generate a list of colors for each time slot of the day
-    final slotColors = List<Color>.generate(
-      totalSlots,
-      (slotIndex) {
-        final slotStartTime = startDateTime.add(slotDuration * slotIndex);
-        final slotEndTime = slotStartTime.add(slotDuration);
-        return widget.timeSlotColorBuilder!(
-          widget.date,
-          slotStartTime,
-          slotEndTime,
-          slotIndex,
-        );
-      },
-    );
+    final slotColors = List<Color>.generate(totalSlots, (slotIndex) {
+      final slotStartTime = startDateTime.add(slotDuration * slotIndex);
+      final slotEndTime = slotStartTime.add(slotDuration);
+      return widget.timeSlotColorBuilder!(
+        widget.date,
+        slotStartTime,
+        slotEndTime,
+        slotIndex,
+      );
+    });
     final direction = Directionality.of(context);
     // Calculate the width of the content area, excluding the time line and
     // hour indicator lines
-    final contentWidth = widget.width -
+    final contentWidth =
+        widget.width -
         widget.timeLineWidth -
         widget.hourIndicatorSettings.offset -
         widget.verticalLineOffset;
@@ -321,9 +320,8 @@ class _InternalDayViewPageState<T extends Object?>
           Expanded(
             // Fix to ===> scroll controller exception
             child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context).copyWith(
-                scrollbars: widget.keepScrollOffset,
-              ),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: widget.keepScrollOffset),
               child: SingleChildScrollView(
                 controller: widget.keepScrollOffset
                     ? scrollController
@@ -361,7 +359,8 @@ class _InternalDayViewPageState<T extends Object?>
                           painter: HalfHourLinePainter(
                             lineColor: widget.halfHourIndicatorSettings.color,
                             lineHeight: widget.halfHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.halfHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -383,7 +382,8 @@ class _InternalDayViewPageState<T extends Object?>
                                 widget.quarterHourIndicatorSettings.color,
                             lineHeight:
                                 widget.quarterHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.quarterHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -391,7 +391,8 @@ class _InternalDayViewPageState<T extends Object?>
                             dashWidth:
                                 widget.quarterHourIndicatorSettings.dashWidth,
                             dashSpaceWidth: widget
-                                .quarterHourIndicatorSettings.dashSpaceWidth,
+                                .quarterHourIndicatorSettings
+                                .dashSpaceWidth,
                             textDirection: direction,
                           ),
                         ),
@@ -422,7 +423,8 @@ class _InternalDayViewPageState<T extends Object?>
                           scrollNotifier: widget.scrollNotifier,
                           startHour: widget.startHour,
                           endHour: widget.endHour,
-                          width: widget.width -
+                          width:
+                              widget.width -
                               widget.timeLineWidth -
                               widget.hourIndicatorSettings.offset -
                               widget.verticalLineOffset,

@@ -1,5 +1,5 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../extension.dart';
 import '../widgets/add_event_form.dart';
@@ -38,9 +38,8 @@ class CreateEventPage extends StatelessWidget {
           child: AddOrEditEventForm(
             onEventAdd: (newEvent) {
               if (this.event != null) {
-                CalendarControllerProvider.of(
-                  context,
-                ).controller.update(this.event!, newEvent);
+                CalendarControllerProvider.of(context).controller
+                    .update(this.event!, newEvent);
               } else {
                 CalendarControllerProvider.of(context).controller.add(newEvent);
               }

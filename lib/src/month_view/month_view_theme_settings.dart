@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../constants.dart';
@@ -92,10 +92,11 @@ class MonthViewThemeSettings {
       textStyle: textStyle ?? this.textStyle,
       cellsNotInMonthHighlightedTitleColor:
           cellsNotInMonthHighlightedTitleColor ??
-              this.cellsNotInMonthHighlightedTitleColor,
+          this.cellsNotInMonthHighlightedTitleColor,
       cellsNotInMonthHighlightRadius:
           cellsNotInMonthHighlightRadius ?? this.cellsNotInMonthHighlightRadius,
-      cellsInMonthHighlightedTitleColor: cellsInMonthHighlightedTitleColor ??
+      cellsInMonthHighlightedTitleColor:
+          cellsInMonthHighlightedTitleColor ??
           this.cellsInMonthHighlightedTitleColor,
       cellsInMonthHighlightRadius:
           cellsInMonthHighlightRadius ?? this.cellsInMonthHighlightRadius,

@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../constants.dart';
@@ -47,18 +47,18 @@ class LiveTimeIndicator extends StatefulWidget {
   final DateTime? date;
 
   /// Widget to display tile line according to current time.
-  const LiveTimeIndicator(
-      {Key? key,
-      required this.width,
-      required this.height,
-      required this.timeLineWidth,
-      required this.liveTimeIndicatorSettings,
-      required this.heightPerMinute,
-      required this.startHour,
-      this.endHour = Constants.hoursADay,
-      this.onlyShowToday = false,
-      this.date})
-      : super(key: key);
+  const LiveTimeIndicator({
+    super.key,
+    required this.width,
+    required this.height,
+    required this.timeLineWidth,
+    required this.liveTimeIndicatorSettings,
+    required this.heightPerMinute,
+    required this.startHour,
+    this.endHour = Constants.hoursADay,
+    this.onlyShowToday = false,
+    this.date,
+  });
 
   @override
   _LiveTimeIndicatorState createState() => _LiveTimeIndicatorState();
@@ -125,13 +125,17 @@ class _LiveTimeIndicatorState extends State<LiveTimeIndicator> {
       return SizedBox.shrink();
     }
 
-    final localizedHour =
-        PackageStrings.localizeNumber(int.tryParse(currentHour) ?? 0);
-    final localizedMinute =
-        PackageStrings.localizeNumber(int.tryParse(currentMinute) ?? 0);
+    final localizedHour = PackageStrings.localizeNumber(
+      int.tryParse(currentHour) ?? 0,
+    );
+    final localizedMinute = PackageStrings.localizeNumber(
+      int.tryParse(currentMinute) ?? 0,
+    );
 
-    final timeString = widget.liveTimeIndicatorSettings.timeStringBuilder
-            ?.call(currentDateTime) ??
+    final timeString =
+        widget.liveTimeIndicatorSettings.timeStringBuilder?.call(
+          currentDateTime,
+        ) ??
         '$localizedHour:$localizedMinute $currentPeriod';
 
     /// remove startHour minute from [_currentTime.getTotalMinutes]
@@ -232,7 +236,7 @@ class TimeLine extends StatefulWidget {
 
   /// Time line to display time at left side of day or week view.
   const TimeLine({
-    Key? key,
+    super.key,
     required this.timeLineWidth,
     required this.hourHeight,
     required this.height,
@@ -246,7 +250,7 @@ class TimeLine extends StatefulWidget {
     this.showQuarterHours = false,
     this.endHour = Constants.hoursADay,
     this.showMidnightHour = false,
-  }) : super(key: key);
+  });
 
   @override
   State<TimeLine> createState() => _TimeLineState();
@@ -312,9 +316,11 @@ class _TimeLineState extends State<TimeLine> {
           for (int i = widget.startHour; i < widget.endHour; i++)
             if (widget.showMidnightHour || i != 0)
               _timelinePositioned(
-                topPosition: widget.hourHeight * (i - widget.startHour) -
+                topPosition:
+                    widget.hourHeight * (i - widget.startHour) -
                     widget.timeLineOffset,
-                bottomPosition: widget.height -
+                bottomPosition:
+                    widget.height -
                     (widget.hourHeight * (i - widget.startHour + 1)) +
                     widget.timeLineOffset,
                 hour: i,
@@ -323,10 +329,12 @@ class _TimeLineState extends State<TimeLine> {
             for (int i = widget.startHour; i < widget.endHour; i++)
               if (widget.showMidnightHour || i != 0)
                 _timelinePositioned(
-                  topPosition: widget.hourHeight * (i - widget.startHour) -
+                  topPosition:
+                      widget.hourHeight * (i - widget.startHour) -
                       widget.timeLineOffset +
                       widget._halfHourHeight,
-                  bottomPosition: widget.height -
+                  bottomPosition:
+                      widget.height -
                       (widget.hourHeight * (i - widget.startHour + 1)) +
                       widget.timeLineOffset,
                   hour: i,
@@ -337,10 +345,12 @@ class _TimeLineState extends State<TimeLine> {
               if (widget.showMidnightHour || i != 0) ...[
                 /// this is for 15 minutes
                 _timelinePositioned(
-                  topPosition: widget.hourHeight * (i - widget.startHour) -
+                  topPosition:
+                      widget.hourHeight * (i - widget.startHour) -
                       widget.timeLineOffset +
                       widget.hourHeight * 0.25,
-                  bottomPosition: widget.height -
+                  bottomPosition:
+                      widget.height -
                       (widget.hourHeight * (i - widget.startHour + 1)) +
                       widget.timeLineOffset,
                   hour: i,
@@ -349,10 +359,12 @@ class _TimeLineState extends State<TimeLine> {
 
                 /// this is for 45 minutes
                 _timelinePositioned(
-                  topPosition: widget.hourHeight * (i - widget.startHour) -
+                  topPosition:
+                      widget.hourHeight * (i - widget.startHour) -
                       widget.timeLineOffset +
                       widget.hourHeight * 0.75,
-                  bottomPosition: widget.height -
+                  bottomPosition:
+                      widget.height -
                       (widget.hourHeight * (i - widget.startHour + 1)) +
                       widget.timeLineOffset,
                   hour: i,
@@ -384,7 +396,8 @@ class _TimeLineState extends State<TimeLine> {
     );
 
     return Visibility(
-      visible: !((_currentTime.minute >= 45 && _currentTime.hour == hour - 1) ||
+      visible:
+          !((_currentTime.minute >= 45 && _currentTime.hour == hour - 1) ||
               (_currentTime.minute <= 15 && _currentTime.hour == hour)) ||
           !(widget.liveTimeIndicatorSettings.showTime ||
               widget.liveTimeIndicatorSettings.showTimeBackgroundView),
@@ -448,7 +461,7 @@ class EventGenerator<T extends Object?> extends StatelessWidget {
 
   /// A widget that display event tiles in day/week view.
   const EventGenerator({
-    Key? key,
+    super.key,
     required this.height,
     required this.width,
     required this.events,
@@ -462,7 +475,7 @@ class EventGenerator<T extends Object?> extends StatelessWidget {
     required this.scrollNotifier,
     required this.onTileDoubleTap,
     this.endHour = Constants.hoursADay,
-  }) : super(key: key);
+  });
 
   /// Arrange events and returns list of [Widget] that displays event
   /// tile on display area. This method uses [eventArranger] to get position
@@ -494,27 +507,30 @@ class EventGenerator<T extends Object?> extends StatelessWidget {
           onDoubleTap: onTileDoubleTap != null
               ? () => onTileDoubleTap!.call(events[index].events, date)
               : null,
-          child: Builder(builder: (context) {
-            if (scrollNotifier.shouldScroll &&
-                events[index]
-                    .events
-                    .any((element) => element == scrollNotifier.event)) {
-              _scrollToEvent(context);
-            }
-            return ClipRect(
-              child: eventTileBuilder(
-                date,
-                events[index].events,
-                Rect.fromLTWH(
+          child: Builder(
+            builder: (context) {
+              if (scrollNotifier.shouldScroll &&
+                  events[index].events.any(
+                    (element) => element == scrollNotifier.event,
+                  )) {
+                _scrollToEvent(context);
+              }
+              return ClipRect(
+                child: eventTileBuilder(
+                  date,
+                  events[index].events,
+                  Rect.fromLTWH(
                     events[index].left,
                     events[index].top,
                     width - events[index].right - events[index].left,
-                    height - events[index].bottom - events[index].top),
-                events[index].startDuration,
-                events[index].endDuration,
-              ),
-            );
-          }),
+                    height - events[index].bottom - events[index].top,
+                  ),
+                  events[index].startDuration,
+                  events[index].endDuration,
+                ),
+              );
+            },
+          ),
         ),
       );
     });
@@ -546,9 +562,7 @@ class EventGenerator<T extends Object?> extends StatelessWidget {
     return Container(
       height: height,
       width: width,
-      child: Stack(
-        children: _generateEvents(context),
-      ),
+      child: Stack(children: _generateEvents(context)),
     );
   }
 }
@@ -588,7 +602,7 @@ class PressDetector extends StatelessWidget {
 
   /// A widget that display event tiles in day/week view.
   const PressDetector({
-    Key? key,
+    super.key,
     required this.height,
     required this.width,
     required this.heightPerMinute,
@@ -597,7 +611,7 @@ class PressDetector extends StatelessWidget {
     required this.onDateTap,
     required this.minuteSlotSize,
     required this.startHour,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

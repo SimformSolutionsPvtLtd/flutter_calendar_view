@@ -41,12 +41,7 @@ void main() {
     );
 
     /// Events are in random order
-    final events = <CalendarEventData<bool>>[
-      first,
-      third,
-      fourth,
-      second,
-    ];
+    final events = <CalendarEventData<bool>>[first, third, fourth, second];
 
     late EventController<bool> controller;
 
@@ -73,9 +68,7 @@ void main() {
           return 0;
         };
 
-        controller = EventController(
-          eventSorter: sorter,
-        );
+        controller = EventController(eventSorter: sorter);
         controller.addAll(events);
 
         final eventsOnDay = controller.getEventsOnDay(date);
@@ -98,9 +91,7 @@ void main() {
           return 0;
         };
 
-        controller = EventController(
-          eventSorter: sorter,
-        );
+        controller = EventController(eventSorter: sorter);
         controller.addAll(events);
 
         final eventsOnDay = controller.getEventsOnDay(date);

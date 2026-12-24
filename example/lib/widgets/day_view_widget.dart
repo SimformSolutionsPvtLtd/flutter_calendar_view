@@ -1,5 +1,5 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../pages/event_details_page.dart';
 
@@ -45,9 +45,10 @@ class DayViewWidget extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       },
       halfHourIndicatorSettings: HourIndicatorSettings(
-        color: CalendarThemeProvider.of(
-          context,
-        ).calendarTheme.dayViewTheme.hourLineColor,
+        color: CalendarThemeProvider.of(context)
+            .calendarTheme
+            .dayViewTheme
+            .hourLineColor,
         lineStyle: LineStyle.dashed,
       ),
       verticalLineOffset: 0,

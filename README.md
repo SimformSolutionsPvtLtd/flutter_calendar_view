@@ -49,6 +49,9 @@ implementation details, usage instructions, code examples, and advanced features
 
 ## Installation
 
+Requires Flutter 3.47.0 or higher and an app that uses
+[`material_ui`](https://pub.dev/packages/material_ui) instead of `package:flutter/material.dart`.
+
 1. Add dependency to your `pubspec.yaml`:
 
 ```yaml

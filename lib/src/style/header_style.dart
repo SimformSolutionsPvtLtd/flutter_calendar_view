@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Class for styling Calendar's header.
 class HeaderStyle {
@@ -8,12 +8,14 @@ class HeaderStyle {
   /// Determines left icon visibility.
 
   @Deprecated(
-      'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.')
+    'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.',
+  )
   final bool leftIconVisible;
 
   /// Determines right icon visibility.
   @Deprecated(
-      'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.')
+    'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.',
+  )
   final bool rightIconVisible;
 
   /// Internal padding of the whole header.
@@ -25,12 +27,14 @@ class HeaderStyle {
   /// Internal padding of left icon.
 
   @Deprecated(
-      'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.')
+    'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.',
+  )
   final EdgeInsets? leftIconPadding;
 
   /// Internal padding of right icon.
   @Deprecated(
-      'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.')
+    'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.',
+  )
   final EdgeInsets? rightIconPadding;
 
   /// Define Alignment of header text.
@@ -53,13 +57,15 @@ class HeaderStyle {
   /// Widget used for left icon.
   ///
   @Deprecated(
-      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+    'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+  )
   final Widget? leftIcon;
 
   /// Widget used for right icon.
   ///
   @Deprecated(
-      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+    'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+  )
   final Widget? rightIcon;
 
   /// Provides icon style for default left Icon.
@@ -82,22 +88,28 @@ class HeaderStyle {
     this.rightIconConfig = const IconDataConfig(),
     this.mainAxisSize = MainAxisSize.max,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+    )
     this.leftIcon,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+    )
     this.rightIcon,
     @Deprecated(
-        'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.')
+      'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.',
+    )
     this.leftIconVisible = true,
     @Deprecated(
-        'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.')
+      'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.',
+    )
     this.rightIconVisible = true,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.')
+      'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.',
+    )
     this.leftIconPadding,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.',
+    )
     this.rightIconPadding,
   });
 
@@ -114,25 +126,31 @@ class HeaderStyle {
     IconDataConfig iconConfig = const IconDataConfig(),
     this.mainAxisSize = MainAxisSize.max,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+    )
     this.leftIcon,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add custom icon',
+    )
     this.rightIcon,
     @Deprecated(
-        'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.')
+      'This flag is deprecated and will be removed in next major version. Instead of this pass null in leftIconConfig to hide the icon.',
+    )
     this.leftIconVisible = true,
     @Deprecated(
-        'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.')
+      'This flag is deprecated and will be removed in next major version. Instead of this pass null in rightIconConfig to hide the icon.',
+    )
     this.rightIconVisible = true,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.')
+      'This is deprecated and will be removed in next major version. Use rightIconConfig to add the padding to default icon.',
+    )
     this.leftIconPadding,
     @Deprecated(
-        'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.')
+      'This is deprecated and will be removed in next major version. Use leftIconConfig to add the padding to default icon.',
+    )
     this.rightIconPadding,
-  })  : leftIconConfig = iconConfig,
-        rightIconConfig = iconConfig;
+  }) : leftIconConfig = iconConfig,
+       rightIconConfig = iconConfig;
 }
 
 /// Defines the data for icons used in calendar_view.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dark_app_colors.dart';
 import 'light_app_colors.dart';
@@ -41,31 +41,31 @@ class MonthViewThemeData extends ThemeExtension<MonthViewThemeData> {
 
   /// Get pre-defined colors for light theme
   MonthViewThemeData.light()
-      : cellInMonthColor = LightAppColors.surfaceContainerLowest,
-        cellNotInMonthColor = LightAppColors.surfaceContainerLow,
-        cellTextColor = LightAppColors.onSurface,
-        cellBorderColor = LightAppColors.surfaceContainerHigh,
-        weekDayTileColor = LightAppColors.surfaceContainerHigh,
-        weekDayTextColor = LightAppColors.onSurface,
-        weekDayBorderColor = LightAppColors.outlineVariant,
-        headerIconColor = LightAppColors.onPrimary,
-        headerTextColor = LightAppColors.onPrimary,
-        headerBackgroundColor = LightAppColors.primary,
-        cellHighlightColor = LightAppColors.primary;
+    : cellInMonthColor = LightAppColors.surfaceContainerLowest,
+      cellNotInMonthColor = LightAppColors.surfaceContainerLow,
+      cellTextColor = LightAppColors.onSurface,
+      cellBorderColor = LightAppColors.surfaceContainerHigh,
+      weekDayTileColor = LightAppColors.surfaceContainerHigh,
+      weekDayTextColor = LightAppColors.onSurface,
+      weekDayBorderColor = LightAppColors.outlineVariant,
+      headerIconColor = LightAppColors.onPrimary,
+      headerTextColor = LightAppColors.onPrimary,
+      headerBackgroundColor = LightAppColors.primary,
+      cellHighlightColor = LightAppColors.primary;
 
   /// Get pre-defined colors for dark theme
   MonthViewThemeData.dark()
-      : cellInMonthColor = DarkAppColors.surfaceContainerLowest,
-        cellNotInMonthColor = DarkAppColors.surfaceContainerLow,
-        cellTextColor = DarkAppColors.onSurface,
-        cellBorderColor = DarkAppColors.surfaceContainerHigh,
-        weekDayTileColor = DarkAppColors.surfaceContainerHigh,
-        weekDayTextColor = DarkAppColors.onSurface,
-        weekDayBorderColor = DarkAppColors.outlineVariant,
-        headerIconColor = DarkAppColors.onPrimary,
-        headerTextColor = DarkAppColors.onPrimary,
-        headerBackgroundColor = DarkAppColors.primary,
-        cellHighlightColor = DarkAppColors.primary;
+    : cellInMonthColor = DarkAppColors.surfaceContainerLowest,
+      cellNotInMonthColor = DarkAppColors.surfaceContainerLow,
+      cellTextColor = DarkAppColors.onSurface,
+      cellBorderColor = DarkAppColors.surfaceContainerHigh,
+      weekDayTileColor = DarkAppColors.surfaceContainerHigh,
+      weekDayTextColor = DarkAppColors.onSurface,
+      weekDayBorderColor = DarkAppColors.outlineVariant,
+      headerIconColor = DarkAppColors.onPrimary,
+      headerTextColor = DarkAppColors.onPrimary,
+      headerBackgroundColor = DarkAppColors.primary,
+      cellHighlightColor = DarkAppColors.primary;
 
   @override
   ThemeExtension<MonthViewThemeData> copyWith({
@@ -108,33 +108,36 @@ class MonthViewThemeData extends ThemeExtension<MonthViewThemeData> {
     return MonthViewThemeData(
       cellInMonthColor:
           Color.lerp(cellInMonthColor, other.cellInMonthColor, t) ??
-              cellInMonthColor,
+          cellInMonthColor,
       cellNotInMonthColor:
           Color.lerp(cellNotInMonthColor, other.cellNotInMonthColor, t) ??
-              cellNotInMonthColor,
+          cellNotInMonthColor,
       cellTextColor:
           Color.lerp(cellTextColor, other.cellTextColor, t) ?? cellTextColor,
-      cellBorderColor: Color.lerp(cellBorderColor, other.cellBorderColor, t) ??
+      cellBorderColor:
+          Color.lerp(cellBorderColor, other.cellBorderColor, t) ??
           cellBorderColor,
       weekDayTileColor:
           Color.lerp(weekDayTileColor, other.weekDayTileColor, t) ??
-              weekDayTileColor,
+          weekDayTileColor,
       weekDayTextColor:
           Color.lerp(weekDayTextColor, other.weekDayTextColor, t) ??
-              weekDayTextColor,
+          weekDayTextColor,
       weekDayBorderColor:
           Color.lerp(weekDayBorderColor, other.weekDayBorderColor, t) ??
-              weekDayBorderColor,
-      headerIconColor: Color.lerp(headerIconColor, other.headerIconColor, t) ??
+          weekDayBorderColor,
+      headerIconColor:
+          Color.lerp(headerIconColor, other.headerIconColor, t) ??
           headerIconColor,
-      headerTextColor: Color.lerp(headerTextColor, other.headerTextColor, t) ??
+      headerTextColor:
+          Color.lerp(headerTextColor, other.headerTextColor, t) ??
           headerTextColor,
       headerBackgroundColor:
           Color.lerp(headerBackgroundColor, other.headerBackgroundColor, t) ??
-              headerBackgroundColor,
+          headerBackgroundColor,
       cellHighlightColor:
           Color.lerp(cellHighlightColor, other.cellHighlightColor, t) ??
-              cellHighlightColor,
+          cellHighlightColor,
     );
   }
 

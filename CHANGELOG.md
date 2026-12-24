@@ -17,6 +17,8 @@
 - [BREAKING] Renamed `multiDayTileColor` and `multiDayTextColor` to `weekDayTileColor` and `weekDayTextColor` in `MultiDayViewThemeData`.
 - `MultiDayView` week day title background now uses `weekDayTileColor` from `MultiDayViewThemeData` instead of `headerBackgroundColor`, matching `WeekView`.
 - Fixed `MultiDayView` not applying `pageBackgroundColor` from `MultiDayViewThemeData`.
+- [BREAKING] Migrated from `package:flutter/material.dart` to [`material_ui`](https://pub.dev/packages/material_ui). Apps must use `material_ui` too, see the [migration guide](https://github.com/SimformSolutionsPvtLtd/flutter_calendar_view/blob/master/doc/documentation.md#4-migrate-to-material_ui).
+- [BREAKING] Minimum supported versions are now Flutter `3.47.0` and Dart `3.13.0`.
 
 # [2.0.0 - 17 Mar 2026](https://github.com/SimformSolutionsPvtLtd/flutter_calendar_view/tree/2.0.0)
 

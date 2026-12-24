@@ -1,5 +1,5 @@
 import 'package:example/extension.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../theme/app_colors.dart';
 

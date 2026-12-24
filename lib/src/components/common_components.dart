@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../calendar_event_data.dart';
 import '../constants.dart';
@@ -52,16 +52,9 @@ class DefaultPressDetector extends StatelessWidget {
               bottom: height - (heightPerSlot * (i + 1)),
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
-                onLongPress: () => onDateLongPress?.call(
-                  getSlotDateTime(i),
-                ),
-                onTap: () => onDateTap?.call(
-                  getSlotDateTime(i),
-                ),
-                child: SizedBox(
-                  width: width,
-                  height: heightPerSlot,
-                ),
+                onLongPress: () => onDateLongPress?.call(getSlotDateTime(i)),
+                onTap: () => onDateTap?.call(getSlotDateTime(i)),
+                child: SizedBox(width: width, height: heightPerSlot),
               ),
             ),
         ],
@@ -70,12 +63,12 @@ class DefaultPressDetector extends StatelessWidget {
   }
 
   DateTime getSlotDateTime(int slot) => DateTime(
-        date.year,
-        date.month,
-        date.day,
-        0,
-        (minuteSlotSize.minutes * slot) + (startHour * 60),
-      );
+    date.year,
+    date.month,
+    date.day,
+    0,
+    (minuteSlotSize.minutes * slot) + (startHour * 60),
+  );
 }
 
 /// This will be used in day and week view

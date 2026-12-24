@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dark_app_colors.dart';
 import 'light_app_colors.dart';
@@ -42,40 +42,40 @@ class WeekViewThemeData extends ThemeExtension<WeekViewThemeData> {
   final Color liveIndicatorColor;
   final Color pageBackgroundColor;
   final Color
-      borderColor; // TODO(Shubham): Rename this its top border & bottom border
+  borderColor; // TODO(Shubham): Rename this its top border & bottom border
   final Color verticalLinesColor;
 
   /// Get pre-defined colors for light theme
   WeekViewThemeData.light()
-      : weekDayTileColor = LightAppColors.surfaceContainerHigh,
-        weekDayTextColor = LightAppColors.onSurface,
-        hourLineColor = LightAppColors.surfaceContainerHighest,
-        halfHourLineColor = LightAppColors.surfaceContainerHighest,
-        quarterHourLineColor = LightAppColors.surfaceContainerHighest,
-        liveIndicatorColor = LightAppColors.primary,
-        pageBackgroundColor = LightAppColors.surfaceContainerLowest,
-        headerIconColor = LightAppColors.onPrimary,
-        headerTextColor = LightAppColors.onPrimary,
-        headerBackgroundColor = LightAppColors.primary,
-        timelineTextColor = LightAppColors.onSurface,
-        borderColor = LightAppColors.surfaceContainerHighest,
-        verticalLinesColor = LightAppColors.surfaceContainerHighest;
+    : weekDayTileColor = LightAppColors.surfaceContainerHigh,
+      weekDayTextColor = LightAppColors.onSurface,
+      hourLineColor = LightAppColors.surfaceContainerHighest,
+      halfHourLineColor = LightAppColors.surfaceContainerHighest,
+      quarterHourLineColor = LightAppColors.surfaceContainerHighest,
+      liveIndicatorColor = LightAppColors.primary,
+      pageBackgroundColor = LightAppColors.surfaceContainerLowest,
+      headerIconColor = LightAppColors.onPrimary,
+      headerTextColor = LightAppColors.onPrimary,
+      headerBackgroundColor = LightAppColors.primary,
+      timelineTextColor = LightAppColors.onSurface,
+      borderColor = LightAppColors.surfaceContainerHighest,
+      verticalLinesColor = LightAppColors.surfaceContainerHighest;
 
   /// Get pre-defined colors for dark theme
   WeekViewThemeData.dark()
-      : weekDayTileColor = DarkAppColors.surfaceContainerHigh,
-        weekDayTextColor = DarkAppColors.onSurface,
-        hourLineColor = DarkAppColors.surfaceContainerHighest,
-        halfHourLineColor = DarkAppColors.surfaceContainerHighest,
-        quarterHourLineColor = DarkAppColors.surfaceContainerHighest,
-        liveIndicatorColor = DarkAppColors.primary,
-        pageBackgroundColor = DarkAppColors.surfaceContainerLowest,
-        headerIconColor = DarkAppColors.onPrimary,
-        headerTextColor = DarkAppColors.onPrimary,
-        headerBackgroundColor = DarkAppColors.primary,
-        timelineTextColor = DarkAppColors.onSurface,
-        borderColor = DarkAppColors.surfaceContainerHighest,
-        verticalLinesColor = DarkAppColors.surfaceContainerHighest;
+    : weekDayTileColor = DarkAppColors.surfaceContainerHigh,
+      weekDayTextColor = DarkAppColors.onSurface,
+      hourLineColor = DarkAppColors.surfaceContainerHighest,
+      halfHourLineColor = DarkAppColors.surfaceContainerHighest,
+      quarterHourLineColor = DarkAppColors.surfaceContainerHighest,
+      liveIndicatorColor = DarkAppColors.primary,
+      pageBackgroundColor = DarkAppColors.surfaceContainerLowest,
+      headerIconColor = DarkAppColors.onPrimary,
+      headerTextColor = DarkAppColors.onPrimary,
+      headerBackgroundColor = DarkAppColors.primary,
+      timelineTextColor = DarkAppColors.onSurface,
+      borderColor = DarkAppColors.surfaceContainerHighest,
+      verticalLinesColor = DarkAppColors.surfaceContainerHighest;
 
   @override
   ThemeExtension<WeekViewThemeData> copyWith({
@@ -122,38 +122,40 @@ class WeekViewThemeData extends ThemeExtension<WeekViewThemeData> {
     return WeekViewThemeData(
       weekDayTileColor:
           Color.lerp(weekDayTileColor, other.weekDayTileColor, t) ??
-              weekDayTileColor,
+          weekDayTileColor,
       weekDayTextColor:
           Color.lerp(weekDayTextColor, other.weekDayTextColor, t) ??
-              weekDayTextColor,
+          weekDayTextColor,
       hourLineColor:
           Color.lerp(hourLineColor, other.hourLineColor, t) ?? hourLineColor,
       halfHourLineColor:
           Color.lerp(halfHourLineColor, other.halfHourLineColor, t) ??
-              halfHourLineColor,
+          halfHourLineColor,
       quarterHourLineColor:
           Color.lerp(quarterHourLineColor, other.quarterHourLineColor, t) ??
-              quarterHourLineColor,
+          quarterHourLineColor,
       liveIndicatorColor:
           Color.lerp(liveIndicatorColor, other.liveIndicatorColor, t) ??
-              liveIndicatorColor,
+          liveIndicatorColor,
       pageBackgroundColor:
           Color.lerp(pageBackgroundColor, other.pageBackgroundColor, t) ??
-              pageBackgroundColor,
-      headerIconColor: Color.lerp(headerIconColor, other.headerIconColor, t) ??
+          pageBackgroundColor,
+      headerIconColor:
+          Color.lerp(headerIconColor, other.headerIconColor, t) ??
           headerIconColor,
-      headerTextColor: Color.lerp(headerTextColor, other.headerTextColor, t) ??
+      headerTextColor:
+          Color.lerp(headerTextColor, other.headerTextColor, t) ??
           headerTextColor,
       headerBackgroundColor:
           Color.lerp(headerBackgroundColor, other.headerBackgroundColor, t) ??
-              headerBackgroundColor,
+          headerBackgroundColor,
       timelineTextColor:
           Color.lerp(timelineTextColor, other.timelineTextColor, t) ??
-              timelineTextColor,
+          timelineTextColor,
       borderColor: Color.lerp(borderColor, other.borderColor, t) ?? borderColor,
       verticalLinesColor:
           Color.lerp(verticalLinesColor, other.verticalLinesColor, t) ??
-              verticalLinesColor,
+          verticalLinesColor,
     );
   }
 

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calendar_view.dart';
 
@@ -59,8 +59,8 @@ class CalendarEventData<T extends Object?> {
     this.descriptionStyle,
     this.recurrenceSettings,
     DateTime? endDate,
-  })  : _endDate = endDate?.withoutTime,
-        date = date.withoutTime;
+  }) : _endDate = endDate?.withoutTime,
+       date = date.withoutTime;
 
   DateTime get endDate => _endDate ?? date;
 
@@ -98,8 +98,9 @@ class CalendarEventData<T extends Object?> {
     final start = now.copyFromMinutes(startTime!.getTotalMinutes);
 
     if (end.isDayStart) {
-      final difference =
-          end.add(Duration(days: 1) - Duration(seconds: 1)).difference(start);
+      final difference = end
+          .add(Duration(days: 1) - Duration(seconds: 1))
+          .difference(start);
 
       return difference + Duration(seconds: 1);
     } else {
@@ -119,15 +120,15 @@ class CalendarEventData<T extends Object?> {
 
   /// Returns event data in [Map<String, dynamic>] format.
   Map<String, dynamic> toJson() => {
-        "date": date,
-        "startTime": startTime,
-        "endTime": endTime,
-        "event": event,
-        "title": title,
-        "description": description,
-        "endDate": endDate,
-        "recurrenceSettings": recurrenceSettings,
-      };
+    "date": date,
+    "startTime": startTime,
+    "endTime": endTime,
+    "event": event,
+    "title": title,
+    "description": description,
+    "endDate": endDate,
+    "recurrenceSettings": recurrenceSettings,
+  };
 
   /// Returns new object of [CalendarEventData] with the updated values defined
   /// as the arguments.

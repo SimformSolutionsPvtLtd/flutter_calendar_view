@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dark_app_colors.dart';
 import 'light_app_colors.dart';
@@ -36,27 +36,27 @@ class DayViewThemeData extends ThemeExtension<DayViewThemeData> {
 
   /// Get pre-defined colors for light theme
   DayViewThemeData.light()
-      : hourLineColor = LightAppColors.surfaceContainerHighest,
-        halfHourLineColor = LightAppColors.surfaceContainerHighest,
-        quarterHourLineColor = LightAppColors.surfaceContainerHighest,
-        pageBackgroundColor = LightAppColors.surfaceContainerLowest,
-        liveIndicatorColor = LightAppColors.primary,
-        headerIconColor = LightAppColors.onPrimary,
-        headerTextColor = LightAppColors.onPrimary,
-        headerBackgroundColor = LightAppColors.primary,
-        timelineTextColor = LightAppColors.onSurface;
+    : hourLineColor = LightAppColors.surfaceContainerHighest,
+      halfHourLineColor = LightAppColors.surfaceContainerHighest,
+      quarterHourLineColor = LightAppColors.surfaceContainerHighest,
+      pageBackgroundColor = LightAppColors.surfaceContainerLowest,
+      liveIndicatorColor = LightAppColors.primary,
+      headerIconColor = LightAppColors.onPrimary,
+      headerTextColor = LightAppColors.onPrimary,
+      headerBackgroundColor = LightAppColors.primary,
+      timelineTextColor = LightAppColors.onSurface;
 
   /// Get pre-defined colors for dark theme
   DayViewThemeData.dark()
-      : hourLineColor = DarkAppColors.surfaceContainerHighest,
-        halfHourLineColor = DarkAppColors.surfaceContainerHighest,
-        quarterHourLineColor = DarkAppColors.surfaceContainerHighest,
-        pageBackgroundColor = DarkAppColors.surfaceContainerLowest,
-        liveIndicatorColor = DarkAppColors.primary,
-        headerIconColor = DarkAppColors.onPrimary,
-        headerTextColor = DarkAppColors.onPrimary,
-        headerBackgroundColor = DarkAppColors.primary,
-        timelineTextColor = DarkAppColors.onSurface;
+    : hourLineColor = DarkAppColors.surfaceContainerHighest,
+      halfHourLineColor = DarkAppColors.surfaceContainerHighest,
+      quarterHourLineColor = DarkAppColors.surfaceContainerHighest,
+      pageBackgroundColor = DarkAppColors.surfaceContainerLowest,
+      liveIndicatorColor = DarkAppColors.primary,
+      headerIconColor = DarkAppColors.onPrimary,
+      headerTextColor = DarkAppColors.onPrimary,
+      headerBackgroundColor = DarkAppColors.primary,
+      timelineTextColor = DarkAppColors.onSurface;
 
   @override
   ThemeExtension<DayViewThemeData> copyWith({
@@ -97,26 +97,28 @@ class DayViewThemeData extends ThemeExtension<DayViewThemeData> {
           Color.lerp(hourLineColor, other.hourLineColor, t) ?? hourLineColor,
       halfHourLineColor:
           Color.lerp(halfHourLineColor, other.halfHourLineColor, t) ??
-              halfHourLineColor,
+          halfHourLineColor,
       quarterHourLineColor:
           Color.lerp(quarterHourLineColor, other.quarterHourLineColor, t) ??
-              quarterHourLineColor,
+          quarterHourLineColor,
       pageBackgroundColor:
           Color.lerp(pageBackgroundColor, other.pageBackgroundColor, t) ??
-              pageBackgroundColor,
+          pageBackgroundColor,
       liveIndicatorColor:
           Color.lerp(liveIndicatorColor, other.liveIndicatorColor, t) ??
-              liveIndicatorColor,
-      headerIconColor: Color.lerp(headerIconColor, other.headerIconColor, t) ??
+          liveIndicatorColor,
+      headerIconColor:
+          Color.lerp(headerIconColor, other.headerIconColor, t) ??
           headerIconColor,
-      headerTextColor: Color.lerp(headerTextColor, other.headerTextColor, t) ??
+      headerTextColor:
+          Color.lerp(headerTextColor, other.headerTextColor, t) ??
           headerTextColor,
       headerBackgroundColor:
           Color.lerp(headerBackgroundColor, other.headerBackgroundColor, t) ??
-              headerBackgroundColor,
+          headerBackgroundColor,
       timelineTextColor:
           Color.lerp(timelineTextColor, other.timelineTextColor, t) ??
-              timelineTextColor,
+          timelineTextColor,
     );
   }
 

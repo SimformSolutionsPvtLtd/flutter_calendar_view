@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../constants.dart';
@@ -208,7 +208,7 @@ class MultiDayView<T extends Object?> extends StatefulWidget {
 
   /// Main widget for week view.
   const MultiDayView({
-    Key? key,
+    super.key,
     this.controller,
     this.eventTileBuilder,
     this.pageTransitionDuration = const Duration(milliseconds: 300),
@@ -265,30 +265,36 @@ class MultiDayView<T extends Object?> extends StatefulWidget {
     this.onTimestampTap,
     this.daysInView = 3,
     this.showWeekDayBottomLine = true,
-  })  : assert(!(onHeaderTitleTap != null && weekPageHeaderBuilder != null),
-            "can't use [onHeaderTitleTap] & [weekPageHeaderBuilder] simultaneously"),
-        assert((timeLineOffset) >= 0,
-            "timeLineOffset must be greater than or equal to 0"),
-        assert(width == null || width > 0,
-            "Calendar width must be greater than 0."),
-        assert(timeLineWidth == null || timeLineWidth > 0,
-            "Time line width must be greater than 0."),
-        assert(
-            heightPerMinute > 0, "Height per minute must be greater than 0."),
-        assert(
-          weekDetectorBuilder == null || onDateLongPress == null,
-          """If you use [weekPressDetectorBuilder] 
+  }) : assert(
+         !(onHeaderTitleTap != null && weekPageHeaderBuilder != null),
+         "can't use [onHeaderTitleTap] & [weekPageHeaderBuilder] simultaneously",
+       ),
+       assert(
+         (timeLineOffset) >= 0,
+         "timeLineOffset must be greater than or equal to 0",
+       ),
+       assert(
+         width == null || width > 0,
+         "Calendar width must be greater than 0.",
+       ),
+       assert(
+         timeLineWidth == null || timeLineWidth > 0,
+         "Time line width must be greater than 0.",
+       ),
+       assert(heightPerMinute > 0, "Height per minute must be greater than 0."),
+       assert(
+         weekDetectorBuilder == null || onDateLongPress == null,
+         """If you use [weekPressDetectorBuilder] 
           do not provide [onDateLongPress]""",
-        ),
-        assert(
-          startHour <= 0 || startHour != endHour,
-          "startHour must be greater than 0 or startHour should not equal to endHour",
-        ),
-        assert(
-          endHour <= Constants.hoursADay || endHour < startHour,
-          "End hour must be less than 24 or startHour must be less than endHour",
-        ),
-        super(key: key);
+       ),
+       assert(
+         startHour <= 0 || startHour != endHour,
+         "startHour must be greater than 0 or startHour should not equal to endHour",
+       ),
+       assert(
+         endHour <= Constants.hoursADay || endHour < startHour,
+         "End hour must be less than 24 or startHour must be less than endHour",
+       );
 
   @override
   MultiDayViewState<T> createState() => MultiDayViewState<T>();
@@ -353,8 +359,9 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     super.initState();
     _lastScrollOffset = widget.scrollOffset;
 
-    _scrollController =
-        ZoomScrollController(initialScrollOffset: widget.scrollOffset);
+    _scrollController = ZoomScrollController(
+      initialScrollOffset: widget.scrollOffset,
+    );
 
     _startHour = widget.startHour;
     _endHour = widget.endHour;
@@ -383,7 +390,8 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
 
     if (_controller != newController) {
@@ -392,7 +400,6 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
       _controller!
         // Removes existing callback.
         ..removeListener(_reloadCallback)
-
         // Reloads the view if there is any change in controller or
         // user adds new events.
         ..addListener(_reloadCallback);
@@ -403,7 +410,8 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   void didUpdateWidget(MultiDayView<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Update controller.
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
 
     if (newController != _controller) {
@@ -437,7 +445,8 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
       final currentOffset = _scrollController.hasClients
           ? _scrollController.offset
           : _lastScrollOffset;
-      final scaledOffset = currentOffset *
+      final scaledOffset =
+          currentOffset *
           widget.heightPerMinute /
           (oldWidget.heightPerMinute > 0 ? oldWidget.heightPerMinute : 1.0);
       _lastScrollOffset = scaledOffset;
@@ -504,99 +513,104 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   Widget build(BuildContext context) {
     return SafeAreaWrapper(
       option: widget.safeAreaOption,
-      child: LayoutBuilder(builder: (context, constraint) {
-        _width = widget.width ?? constraint.maxWidth;
-        _updateViewDimensions();
-        return SizedBox(
-          width: _width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _weekHeaderBuilder(
-                _currentStartDate,
-                _currentEndDate,
-              ),
-              Expanded(
-                child: SizedBox(
-                  height: _height,
-                  width: _width,
-                  child: PageView.builder(
-                    itemCount: _totalWeeks,
-                    controller: _pageController,
-                    physics: widget.pageViewPhysics,
-                    onPageChanged: _onPageChange,
-                    itemBuilder: (_, index) {
-                      final dates = _minDate.getMultiDateRangeList(
-                          _minDate.withoutTime, index,
-                          daysInView: widget.daysInView);
+      child: LayoutBuilder(
+        builder: (context, constraint) {
+          _width = widget.width ?? constraint.maxWidth;
+          _updateViewDimensions();
+          return SizedBox(
+            width: _width,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _weekHeaderBuilder(_currentStartDate, _currentEndDate),
+                Expanded(
+                  child: SizedBox(
+                    height: _height,
+                    width: _width,
+                    child: PageView.builder(
+                      itemCount: _totalWeeks,
+                      controller: _pageController,
+                      physics: widget.pageViewPhysics,
+                      onPageChanged: _onPageChange,
+                      itemBuilder: (_, index) {
+                        final dates = _minDate.getMultiDateRangeList(
+                          _minDate.withoutTime,
+                          index,
+                          daysInView: widget.daysInView,
+                        );
 
-                      return ValueListenableBuilder(
-                        valueListenable: _scrollConfiguration,
-                        builder: (_, __, ___) => InternalMultiDayViewPage<T>(
-                          key: ValueKey(dates[0].toString()),
-                          height: _height,
-                          width: _width,
-                          weekTitleWidth: _weekTitleWidth,
-                          weekTitleHeight: widget.weekTitleHeight,
-                          weekDayBuilder: _weekDayBuilder,
-                          weekNumberBuilder: _weekNumberBuilder,
-                          weekDetectorBuilder: _weekDetectorBuilder,
-                          liveTimeIndicatorSettings: _liveTimeIndicatorSettings,
-                          timeLineBuilder: _timeLineBuilder,
-                          onTimestampTap: widget.onTimestampTap,
-                          onTileTap: widget.onEventTap,
-                          onTileLongTap: widget.onEventLongTap,
-                          onDateLongPress: widget.onDateLongPress,
-                          onDateTap: widget.onDateTap,
-                          onTileDoubleTap: widget.onEventDoubleTap,
-                          eventTileBuilder: _eventTileBuilder,
-                          heightPerMinute: widget.heightPerMinute,
-                          hourIndicatorSettings: _hourIndicatorSettings,
-                          hourLinePainter: _hourLinePainter,
-                          halfHourIndicatorSettings: _halfHourIndicatorSettings,
-                          quarterHourIndicatorSettings:
-                              _quarterHourIndicatorSettings,
-                          dividerSettings: _dividerSettings,
-                          dates: dates,
-                          showLiveLine: widget.showLiveTimeLineInAllDays ||
-                              _showLiveTimeIndicator(dates),
-                          timeLineOffset: widget.timeLineOffset,
-                          timeLineWidth: _timeLineWidth,
-                          verticalLineOffset: 0,
-                          showVerticalLine: widget.showVerticalLines,
-                          controller: controller,
-                          hourHeight: _hourHeight,
-                          multiDayViewScrollController: _scrollController,
-                          eventArranger: _eventArranger,
-                          showMutliDayBottomLine: widget.showWeekDayBottomLine,
-                          weekDays: _weekDays,
-                          minuteSlotSize: widget.minuteSlotSize,
-                          scrollConfiguration: _scrollConfiguration,
-                          fullDayEventBuilder: _fullDayEventBuilder,
-                          startHour: _startHour,
-                          showHalfHours: widget.showHalfHours,
-                          showQuarterHours: widget.showQuarterHours,
-                          emulateVerticalOffsetBy:
-                              widget.emulateVerticalOffsetBy,
-                          showWeekDayAtBottom: widget.showWeekDayAtBottom,
-                          endHour: _endHour,
-                          fullDayHeaderTitle: _fullDayHeaderTitle,
-                          fullDayHeaderTextConfig: _fullDayHeaderTextConfig,
-                          lastScrollOffset: _lastScrollOffset,
-                          scrollPhysics: widget.scrollPhysics,
-                          scrollListener: _scrollPageListener,
-                          keepScrollOffset: widget.keepScrollOffset,
-                        ),
-                      );
-                    },
+                        return ValueListenableBuilder(
+                          valueListenable: _scrollConfiguration,
+                          builder: (_, __, ___) => InternalMultiDayViewPage<T>(
+                            key: ValueKey(dates[0].toString()),
+                            height: _height,
+                            width: _width,
+                            weekTitleWidth: _weekTitleWidth,
+                            weekTitleHeight: widget.weekTitleHeight,
+                            weekDayBuilder: _weekDayBuilder,
+                            weekNumberBuilder: _weekNumberBuilder,
+                            weekDetectorBuilder: _weekDetectorBuilder,
+                            liveTimeIndicatorSettings:
+                                _liveTimeIndicatorSettings,
+                            timeLineBuilder: _timeLineBuilder,
+                            onTimestampTap: widget.onTimestampTap,
+                            onTileTap: widget.onEventTap,
+                            onTileLongTap: widget.onEventLongTap,
+                            onDateLongPress: widget.onDateLongPress,
+                            onDateTap: widget.onDateTap,
+                            onTileDoubleTap: widget.onEventDoubleTap,
+                            eventTileBuilder: _eventTileBuilder,
+                            heightPerMinute: widget.heightPerMinute,
+                            hourIndicatorSettings: _hourIndicatorSettings,
+                            hourLinePainter: _hourLinePainter,
+                            halfHourIndicatorSettings:
+                                _halfHourIndicatorSettings,
+                            quarterHourIndicatorSettings:
+                                _quarterHourIndicatorSettings,
+                            dividerSettings: _dividerSettings,
+                            dates: dates,
+                            showLiveLine:
+                                widget.showLiveTimeLineInAllDays ||
+                                _showLiveTimeIndicator(dates),
+                            timeLineOffset: widget.timeLineOffset,
+                            timeLineWidth: _timeLineWidth,
+                            verticalLineOffset: 0,
+                            showVerticalLine: widget.showVerticalLines,
+                            controller: controller,
+                            hourHeight: _hourHeight,
+                            multiDayViewScrollController: _scrollController,
+                            eventArranger: _eventArranger,
+                            showMutliDayBottomLine:
+                                widget.showWeekDayBottomLine,
+                            weekDays: _weekDays,
+                            minuteSlotSize: widget.minuteSlotSize,
+                            scrollConfiguration: _scrollConfiguration,
+                            fullDayEventBuilder: _fullDayEventBuilder,
+                            startHour: _startHour,
+                            showHalfHours: widget.showHalfHours,
+                            showQuarterHours: widget.showQuarterHours,
+                            emulateVerticalOffsetBy:
+                                widget.emulateVerticalOffsetBy,
+                            showWeekDayAtBottom: widget.showWeekDayAtBottom,
+                            endHour: _endHour,
+                            fullDayHeaderTitle: _fullDayHeaderTitle,
+                            fullDayHeaderTextConfig: _fullDayHeaderTextConfig,
+                            lastScrollOffset: _lastScrollOffset,
+                            scrollPhysics: widget.scrollPhysics,
+                            scrollListener: _scrollPageListener,
+                            keepScrollOffset: widget.keepScrollOffset,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -622,11 +636,12 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   void _setWeekDays() {
     _weekDays = WeekDays.values.toSet().toList();
     assert(
-        _weekDays.isNotEmpty,
-        "weekDays can not be empty.\n"
-        "Make sure you are providing weekdays in initialization of "
-        "MultiDayView. or showWeekends is true if you are providing only "
-        "saturday or sunday in weekDays.");
+      _weekDays.isNotEmpty,
+      "weekDays can not be empty.\n"
+      "Make sure you are providing weekdays in initialization of "
+      "MultiDayView. or showWeekends is true if you are providing only "
+      "saturday or sunday in weekDays.",
+    );
     _totalDaysInWeek = widget.daysInView;
   }
 
@@ -634,44 +649,56 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     final borderColor = context.multiDayViewColors.borderColor;
     _timeLineWidth = widget.timeLineWidth ?? _width * 0.13;
 
-    _liveTimeIndicatorSettings = widget.liveTimeIndicatorSettings ??
+    _liveTimeIndicatorSettings =
+        widget.liveTimeIndicatorSettings ??
         LiveTimeIndicatorSettings(
           color: context.multiDayViewColors.liveIndicatorColor,
           height: widget.heightPerMinute,
         );
 
-    assert(_liveTimeIndicatorSettings.height < _hourHeight,
-        "liveTimeIndicator height must be less than minuteHeight * 60");
+    assert(
+      _liveTimeIndicatorSettings.height < _hourHeight,
+      "liveTimeIndicator height must be less than minuteHeight * 60",
+    );
 
-    _hourIndicatorSettings = widget.hourIndicatorSettings ??
+    _hourIndicatorSettings =
+        widget.hourIndicatorSettings ??
         HourIndicatorSettings(
           height: widget.heightPerMinute,
           color: borderColor,
           offset: 5,
         );
 
-    assert(_hourIndicatorSettings.height < _hourHeight,
-        "hourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _hourIndicatorSettings.height < _hourHeight,
+      "hourIndicator height must be less than minuteHeight * 60",
+    );
 
     _weekTitleWidth =
         (_width - _timeLineWidth - _hourIndicatorSettings.offset) /
-            _totalDaysInWeek;
+        _totalDaysInWeek;
 
-    _halfHourIndicatorSettings = widget.halfHourIndicatorSettings ??
+    _halfHourIndicatorSettings =
+        widget.halfHourIndicatorSettings ??
         HourIndicatorSettings(
           height: widget.heightPerMinute,
           color: borderColor,
           offset: 5,
         );
 
-    assert(_halfHourIndicatorSettings.height < _hourHeight,
-        "halfHourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _halfHourIndicatorSettings.height < _hourHeight,
+      "halfHourIndicator height must be less than minuteHeight * 60",
+    );
 
-    _quarterHourIndicatorSettings = widget.quarterHourIndicatorSettings ??
+    _quarterHourIndicatorSettings =
+        widget.quarterHourIndicatorSettings ??
         HourIndicatorSettings(color: borderColor);
 
-    assert(_quarterHourIndicatorSettings.height < _hourHeight,
-        "quarterHourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _quarterHourIndicatorSettings.height < _hourHeight,
+      "quarterHourIndicator height must be less than minuteHeight * 60",
+    );
 
     _dividerSettings =
         widget.dividerSettings ?? DividerSettings(color: borderColor);
@@ -697,7 +724,9 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   }
 
   Widget _defaultFullDayEventBuilder(
-      List<CalendarEventData<T>> events, DateTime dateTime) {
+    List<CalendarEventData<T>> events,
+    DateTime dateTime,
+  ) {
     return FullDayEventView(
       events: events,
       boxConstraints: BoxConstraints(maxHeight: 65),
@@ -724,8 +753,11 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     }
     _currentStartDate = _currentWeek;
     _currentEndDate = _currentWeek.lastDayOfMultiDay(
-        endDate: _currentWeek, daysInView: widget.daysInView);
-    _currentIndex = _minDate.getMultiDayDifference(
+      endDate: _currentWeek,
+      daysInView: widget.daysInView,
+    );
+    _currentIndex =
+        _minDate.getMultiDayDifference(
           startDate: _minDate.withoutTime,
           endDate: _currentWeek,
           daysInView: widget.daysInView,
@@ -737,14 +769,16 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   void _setDateRange() {
     _minDate = (widget.minDay ?? CalendarConstants.epochDate)
         .firstDayOfMultiDay(
-            startDate: (widget.minDay ?? CalendarConstants.epochDate),
-            daysInView: widget.daysInView)
+          startDate: (widget.minDay ?? CalendarConstants.epochDate),
+          daysInView: widget.daysInView,
+        )
         .withoutTime;
 
     _maxDate = (widget.maxDay ?? CalendarConstants.maxDate)
         .lastDayOfMultiDay(
-            endDate: (widget.maxDay ?? CalendarConstants.maxDate),
-            daysInView: widget.daysInView)
+          endDate: (widget.maxDay ?? CalendarConstants.maxDate),
+          daysInView: widget.daysInView,
+        )
         .withoutTime;
 
     assert(
@@ -753,7 +787,10 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
       "Provided minimum date: $_minDate, maximum date: $_maxDate",
     );
     _totalWeeks = _minDate.getMultiDayDifference(
-        startDate: _minDate, endDate: _maxDate, daysInView: widget.daysInView);
+      startDate: _minDate,
+      endDate: _maxDate,
+      daysInView: widget.daysInView,
+    );
   }
 
   /// Default press detector builder. This builder will be used if
@@ -765,17 +802,16 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     required double width,
     required double heightPerMinute,
     required MinuteSlotSize minuteSlotSize,
-  }) =>
-      DefaultPressDetector(
-        date: date,
-        height: height,
-        width: width,
-        heightPerMinute: heightPerMinute,
-        minuteSlotSize: minuteSlotSize,
-        onDateTap: widget.onDateTap,
-        onDateLongPress: widget.onDateLongPress,
-        startHour: _startHour,
-      );
+  }) => DefaultPressDetector(
+    date: date,
+    height: height,
+    width: width,
+    heightPerMinute: heightPerMinute,
+    minuteSlotSize: minuteSlotSize,
+    onDateTap: widget.onDateTap,
+    onDateLongPress: widget.onDateLongPress,
+    startHour: _startHour,
+  );
 
   /// Default builder for week line.
   Widget _defaultWeekDayBuilder(DateTime date) {
@@ -811,9 +847,7 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     return Center(
       child: Text(
         PackageStrings.localizeNumber(weekNumber),
-        style: TextStyle(
-          color: context.multiDayViewColors.weekDayTextColor,
-        ),
+        style: TextStyle(color: context.multiDayViewColors.weekDayTextColor),
       ),
     );
   }
@@ -822,13 +856,13 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   /// [widget.eventTileBuilder] is null
   ///
   Widget _defaultTimeLineBuilder(DateTime date) => DefaultTimeLineMark(
-        date: date,
-        timeStringBuilder: widget.timeLineStringBuilder,
-        markingStyle: TextStyle(
-          color: context.multiDayViewColors.timelineTextColor,
-          fontSize: 15.0,
-        ),
-      );
+    date: date,
+    timeStringBuilder: widget.timeLineStringBuilder,
+    markingStyle: TextStyle(
+      color: context.multiDayViewColors.timelineTextColor,
+      fontSize: 15.0,
+    ),
+  );
 
   /// Default timeline builder. This builder will be used if
   /// [widget.eventTileBuilder] is null
@@ -838,21 +872,17 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     Rect boundary,
     DateTime startDuration,
     DateTime endDuration,
-  ) =>
-      DefaultEventTile(
-        date: date,
-        events: events,
-        boundary: boundary,
-        startDuration: startDuration,
-        endDuration: endDuration,
-      );
+  ) => DefaultEventTile(
+    date: date,
+    events: events,
+    boundary: boundary,
+    startDuration: startDuration,
+    endDuration: endDuration,
+  );
 
   /// Default view header builder. This builder will be used if
   /// [widget.dayTitleBuilder] is null.
-  Widget _defaultWeekPageHeaderBuilder(
-    DateTime startDate,
-    DateTime endDate,
-  ) {
+  Widget _defaultWeekPageHeaderBuilder(DateTime startDate, DateTime endDate) {
     final themeColors = context.multiDayViewColors;
     return WeekPageHeader(
       startDate: _currentStartDate,
@@ -878,17 +908,12 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
         }
       },
       headerStringBuilder: widget.headerStringBuilder,
-      headerStyle: widget.headerStyle ??
+      headerStyle:
+          widget.headerStyle ??
           HeaderStyle(
-            decoration: BoxDecoration(
-              color: themeColors.headerBackgroundColor,
-            ),
-            leftIconConfig: IconDataConfig(
-              color: themeColors.headerIconColor,
-            ),
-            rightIconConfig: IconDataConfig(
-              color: themeColors.headerIconColor,
-            ),
+            decoration: BoxDecoration(color: themeColors.headerBackgroundColor),
+            leftIconConfig: IconDataConfig(color: themeColors.headerIconColor),
+            rightIconConfig: IconDataConfig(color: themeColors.headerIconColor),
             headerTextStyle: TextStyle(
               color: themeColors.headerTextColor,
               fontWeight: FontWeight.w500,
@@ -940,8 +965,9 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
           _currentStartDate.month,
           _currentStartDate.day + (index - _currentIndex) * widget.daysInView,
         );
-        _currentEndDate =
-            _currentStartDate.add(Duration(days: (widget.daysInView - 1)));
+        _currentEndDate = _currentStartDate.add(
+          Duration(days: (widget.daysInView - 1)),
+        );
         _currentIndex = index;
       });
     }
@@ -990,11 +1016,16 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   /// For calculation details, see [animateToWeek].
   ///
   /// **Prefer:** Use [animateToWeek] instead of this method for date-based navigation.
-  Future<void> animateToPage(int page,
-      {Duration? duration, Curve? curve}) async {
-    await _pageController.animateToPage(page,
-        duration: duration ?? widget.pageTransitionDuration,
-        curve: curve ?? widget.pageTransitionCurve);
+  Future<void> animateToPage(
+    int page, {
+    Duration? duration,
+    Curve? curve,
+  }) async {
+    await _pageController.animateToPage(
+      page,
+      duration: duration ?? widget.pageTransitionDuration,
+      curve: curve ?? widget.pageTransitionCurve,
+    );
   }
 
   /// Returns current page index (number of periods since
@@ -1012,9 +1043,10 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     }
 
     final index = _minDate.getMultiDayDifference(
-        startDate: _minDate.withoutTime,
-        endDate: week,
-        daysInView: widget.daysInView);
+      startDate: _minDate.withoutTime,
+      endDate: week,
+      daysInView: widget.daysInView,
+    );
     _pageController.jumpToPage(index - 1);
   }
 
@@ -1023,8 +1055,11 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   /// Arguments [duration] and [curve] will override default values provided
   /// as [MultiDayView.pageTransitionDuration] and [MultiDayView.pageTransitionCurve]
   /// respectively.
-  Future<void> animateToWeek(DateTime week,
-      {Duration? duration, Curve? curve}) async {
+  Future<void> animateToWeek(
+    DateTime week, {
+    Duration? duration,
+    Curve? curve,
+  }) async {
     if (week.isBefore(_minDate) || week.isAfter(_maxDate)) {
       throw "Invalid date selected.";
     }
@@ -1037,7 +1072,10 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
 
   /// Returns the current visible week's first date.
   DateTime get currentDate => DateTime(
-      _currentStartDate.year, _currentStartDate.month, _currentStartDate.day);
+    _currentStartDate.year,
+    _currentStartDate.month,
+    _currentStartDate.day,
+  );
 
   /// Jumps to page which contains given events and make event
   /// tile visible to user.
@@ -1066,8 +1104,11 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
   /// scroll to event tile.
   ///
   ///
-  Future<void> animateToEvent(CalendarEventData<T> event,
-      {Duration? duration, Curve? curve}) async {
+  Future<void> animateToEvent(
+    CalendarEventData<T> event, {
+    Duration? duration,
+    Curve? curve,
+  }) async {
     await animateToWeek(event.date, duration: duration, curve: curve);
     await _scrollConfiguration.setScrollEvent(
       event: event,
@@ -1082,17 +1123,14 @@ class MultiDayViewState<T extends Object?> extends State<MultiDayView<T>> {
     Duration duration = const Duration(milliseconds: 200),
     Curve curve = Curves.linear,
   }) {
-    _scrollController.animateTo(
-      offset,
-      duration: duration,
-      curve: curve,
-    );
+    _scrollController.animateTo(offset, duration: duration, curve: curve);
   }
 
   /// check if any dates contains current date or not.
   /// Returns true if it does else false.
   bool _showLiveTimeIndicator(List<DateTime> dates) {
-    final now = _liveTimeIndicatorSettings.currentTimeProvider?.call() ??
+    final now =
+        _liveTimeIndicatorSettings.currentTimeProvider?.call() ??
         DateTime.now();
     return dates.any((date) => date.compareWithoutTime(now));
   }
