@@ -1,6 +1,6 @@
 import 'package:calendar_view/calendar_view.dart';
 import 'package:example/extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../widgets/responsive_widget.dart';
 import 'mobile/mobile_home_page.dart';
@@ -371,8 +371,7 @@ class _HomePageState extends State<HomePage> {
         // ========== EDGE CASE 18: Very long title ==========
         CalendarEventData(
           date: _now.add(Duration(days: 2)),
-          title:
-              "This is a very long event title to test text overflow and wrapping in different calendar views including month, week, and day views",
+          title: "This is a very long event title to test text overflow and wrapping in different calendar views including month, week, and day views",
           description: "Tests long text handling and overflow",
           startTime: DateTime(
             _now.add(Duration(days: 2)).year,

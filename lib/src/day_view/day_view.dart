@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../constants.dart';
@@ -298,7 +298,7 @@ class DayView<T extends Object?> extends StatefulWidget {
 
   /// Main widget for day view.
   const DayView({
-    Key? key,
+    super.key,
     this.eventTileBuilder,
     this.dateStringBuilder,
     this.timeStringBuilder,
@@ -348,30 +348,36 @@ class DayView<T extends Object?> extends StatefulWidget {
     this.onTimestampTap,
     this.timeSlotColorBuilder,
     this.showMidnightHour = false,
-  })  : assert(!(onHeaderTitleTap != null && dayTitleBuilder != null),
-            "can't use [onHeaderTitleTap] & [dayTitleBuilder] simultaneously"),
-        assert(timeLineOffset >= 0,
-            "timeLineOffset must be greater than or equal to 0"),
-        assert(width == null || width > 0,
-            "Calendar width must be greater than 0."),
-        assert(timeLineWidth == null || timeLineWidth > 0,
-            "Time line width must be greater than 0."),
-        assert(
-            heightPerMinute > 0, "Height per minute must be greater than 0."),
-        assert(
-          dayDetectorBuilder == null || onDateLongPress == null,
-          """If you use [dayPressDetectorBuilder]
+  }) : assert(
+         !(onHeaderTitleTap != null && dayTitleBuilder != null),
+         "can't use [onHeaderTitleTap] & [dayTitleBuilder] simultaneously",
+       ),
+       assert(
+         timeLineOffset >= 0,
+         "timeLineOffset must be greater than or equal to 0",
+       ),
+       assert(
+         width == null || width > 0,
+         "Calendar width must be greater than 0.",
+       ),
+       assert(
+         timeLineWidth == null || timeLineWidth > 0,
+         "Time line width must be greater than 0.",
+       ),
+       assert(heightPerMinute > 0, "Height per minute must be greater than 0."),
+       assert(
+         dayDetectorBuilder == null || onDateLongPress == null,
+         """If you use [dayPressDetectorBuilder]
           do not provide [onDateLongPress]""",
-        ),
-        assert(
-          startHour <= 0 || startHour != endHour,
-          "startHour must be greater than 0 or startHour should not equal to endHour",
-        ),
-        assert(
-          endHour <= Constants.hoursADay || endHour < startHour,
-          "End hour must be less than 24 or startHour must be less than endHour",
-        ),
-        super(key: key);
+       ),
+       assert(
+         startHour <= 0 || startHour != endHour,
+         "startHour must be greater than 0 or startHour should not equal to endHour",
+       ),
+       assert(
+         endHour <= Constants.hoursADay || endHour < startHour,
+         "End hour must be less than 24 or startHour must be less than endHour",
+       );
 
   @override
   DayViewState<T> createState() => DayViewState<T>();
@@ -501,7 +507,8 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   @override
   void initState() {
     super.initState();
-    _lastScrollOffset = widget.scrollOffset ??
+    _lastScrollOffset =
+        widget.scrollOffset ??
         widget.startDuration.inMinutes * widget.heightPerMinute;
 
     _reloadCallback = _reload;
@@ -524,7 +531,8 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
 
     if (newController != _controller) {
@@ -533,7 +541,6 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
       _controller!
         // Removes existing callback.
         ..removeListener(_reloadCallback)
-
         // Reloads the view if there is any change in controller or
         // user adds new events.
         ..addListener(_reloadCallback);
@@ -544,7 +551,8 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   void didUpdateWidget(DayView<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Update controller.
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
 
     if (newController != _controller) {
@@ -574,7 +582,8 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
       final currentOffset = _scrollController.hasClients
           ? _scrollController.offset
           : _lastScrollOffset;
-      final scaledOffset = currentOffset *
+      final scaledOffset =
+          currentOffset *
           widget.heightPerMinute /
           (oldWidget.heightPerMinute > 0 ? oldWidget.heightPerMinute : 1.0);
       _lastScrollOffset = scaledOffset;
@@ -595,92 +604,98 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
 
     return SafeAreaWrapper(
       option: widget.safeAreaOption,
-      child: LayoutBuilder(builder: (context, constraint) {
-        _width = widget.width ?? constraint.maxWidth;
-        _updateViewDimensions();
-        return SizedBox(
-          width: _width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _dayTitleBuilder(_currentDate),
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: themeColor.pageBackgroundColor,
-                  ),
-                  child: SizedBox(
-                    height: _height,
-                    child: PageView.builder(
-                      physics: widget.pageViewPhysics,
-                      itemCount: _totalDays,
-                      controller: _pageController,
-                      onPageChanged: _onPageChange,
-                      itemBuilder: (_, index) {
-                        final date = DateTime(_minDate.year, _minDate.month,
-                            _minDate.day + index);
-                        return ValueListenableBuilder(
-                          valueListenable: _scrollConfiguration,
-                          builder: (_, __, ___) => InternalDayViewPage<T>(
-                            key: ValueKey(date.toString()),
-                            width: _width,
-                            liveTimeIndicatorSettings:
-                                _liveTimeIndicatorSettings,
-                            timeLineBuilder: _timeLineBuilder,
-                            dayDetectorBuilder: _dayDetectorBuilder,
-                            eventTileBuilder: _eventTileBuilder,
-                            heightPerMinute: widget.heightPerMinute,
-                            hourIndicatorSettings: _hourIndicatorSettings,
-                            hourLinePainter: _hourLinePainter,
-                            date: date,
-                            onTimestampTap: widget.onTimestampTap,
-                            onTileTap: widget.onEventTap,
-                            onTileLongTap: widget.onEventLongTap,
-                            onDateLongPress: widget.onDateLongPress,
-                            onDateTap: widget.onDateTap,
-                            onTileDoubleTap: widget.onEventDoubleTap,
-                            showLiveLine: widget.showLiveTimeLineInAllDays ||
-                                date.compareWithoutTime(DateTime.now()),
-                            timeLineOffset: widget.timeLineOffset,
-                            timeLineWidth: _timeLineWidth,
-                            verticalLineOffset: widget.verticalLineOffset,
-                            showVerticalLine: widget.showVerticalLine,
-                            height: _height,
-                            controller: controller,
-                            hourHeight: _hourHeight,
-                            eventArranger: _eventArranger,
-                            minuteSlotSize: widget.minuteSlotSize,
-                            scrollNotifier: _scrollConfiguration,
-                            fullDayEventBuilder: _fullDayEventBuilder,
-                            showHalfHours: widget.showHalfHours,
-                            showQuarterHours: widget.showQuarterHours,
-                            halfHourIndicatorSettings:
-                                _halfHourIndicatorSettings,
-                            startHour: widget.startHour,
-                            endHour: widget.endHour,
-                            quarterHourIndicatorSettings:
-                                _quarterHourIndicatorSettings,
-                            emulateVerticalOffsetBy:
-                                widget.emulateVerticalOffsetBy,
-                            lastScrollOffset: _lastScrollOffset,
-                            dayViewScrollController: _scrollController,
-                            scrollPhysics: widget.scrollPhysics,
-                            scrollListener: _scrollPageListener,
-                            keepScrollOffset: widget.keepScrollOffset,
-                            timeSlotColorBuilder: _timeSlotColorBuilder,
-                            showMidnightHour: widget.showMidnightHour,
-                          ),
-                        );
-                      },
+      child: LayoutBuilder(
+        builder: (context, constraint) {
+          _width = widget.width ?? constraint.maxWidth;
+          _updateViewDimensions();
+          return SizedBox(
+            width: _width,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _dayTitleBuilder(_currentDate),
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: themeColor.pageBackgroundColor,
+                    ),
+                    child: SizedBox(
+                      height: _height,
+                      child: PageView.builder(
+                        physics: widget.pageViewPhysics,
+                        itemCount: _totalDays,
+                        controller: _pageController,
+                        onPageChanged: _onPageChange,
+                        itemBuilder: (_, index) {
+                          final date = DateTime(
+                            _minDate.year,
+                            _minDate.month,
+                            _minDate.day + index,
+                          );
+                          return ValueListenableBuilder(
+                            valueListenable: _scrollConfiguration,
+                            builder: (_, __, ___) => InternalDayViewPage<T>(
+                              key: ValueKey(date.toString()),
+                              width: _width,
+                              liveTimeIndicatorSettings:
+                                  _liveTimeIndicatorSettings,
+                              timeLineBuilder: _timeLineBuilder,
+                              dayDetectorBuilder: _dayDetectorBuilder,
+                              eventTileBuilder: _eventTileBuilder,
+                              heightPerMinute: widget.heightPerMinute,
+                              hourIndicatorSettings: _hourIndicatorSettings,
+                              hourLinePainter: _hourLinePainter,
+                              date: date,
+                              onTimestampTap: widget.onTimestampTap,
+                              onTileTap: widget.onEventTap,
+                              onTileLongTap: widget.onEventLongTap,
+                              onDateLongPress: widget.onDateLongPress,
+                              onDateTap: widget.onDateTap,
+                              onTileDoubleTap: widget.onEventDoubleTap,
+                              showLiveLine:
+                                  widget.showLiveTimeLineInAllDays ||
+                                  date.compareWithoutTime(DateTime.now()),
+                              timeLineOffset: widget.timeLineOffset,
+                              timeLineWidth: _timeLineWidth,
+                              verticalLineOffset: widget.verticalLineOffset,
+                              showVerticalLine: widget.showVerticalLine,
+                              height: _height,
+                              controller: controller,
+                              hourHeight: _hourHeight,
+                              eventArranger: _eventArranger,
+                              minuteSlotSize: widget.minuteSlotSize,
+                              scrollNotifier: _scrollConfiguration,
+                              fullDayEventBuilder: _fullDayEventBuilder,
+                              showHalfHours: widget.showHalfHours,
+                              showQuarterHours: widget.showQuarterHours,
+                              halfHourIndicatorSettings:
+                                  _halfHourIndicatorSettings,
+                              startHour: widget.startHour,
+                              endHour: widget.endHour,
+                              quarterHourIndicatorSettings:
+                                  _quarterHourIndicatorSettings,
+                              emulateVerticalOffsetBy:
+                                  widget.emulateVerticalOffsetBy,
+                              lastScrollOffset: _lastScrollOffset,
+                              dayViewScrollController: _scrollController,
+                              scrollPhysics: widget.scrollPhysics,
+                              scrollListener: _scrollPageListener,
+                              keepScrollOffset: widget.keepScrollOffset,
+                              timeSlotColorBuilder: _timeSlotColorBuilder,
+                              showMidnightHour: widget.showMidnightHour,
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -707,45 +722,57 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   void _updateViewDimensions() {
     _timeLineWidth = widget.timeLineWidth ?? _width * 0.13;
 
-    _liveTimeIndicatorSettings = widget.liveTimeIndicatorSettings ??
+    _liveTimeIndicatorSettings =
+        widget.liveTimeIndicatorSettings ??
         LiveTimeIndicatorSettings(
           color: context.dayViewColors.liveIndicatorColor,
           height: widget.heightPerMinute,
           offset: 5 + widget.verticalLineOffset,
         );
 
-    assert(_liveTimeIndicatorSettings.height < _hourHeight,
-        "liveTimeIndicator height must be less than minuteHeight * 60");
+    assert(
+      _liveTimeIndicatorSettings.height < _hourHeight,
+      "liveTimeIndicator height must be less than minuteHeight * 60",
+    );
 
-    _hourIndicatorSettings = widget.hourIndicatorSettings ??
+    _hourIndicatorSettings =
+        widget.hourIndicatorSettings ??
         HourIndicatorSettings(
           height: widget.heightPerMinute,
           color: context.dayViewColors.hourLineColor,
           offset: 5,
         );
 
-    assert(_hourIndicatorSettings.height < _hourHeight,
-        "hourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _hourIndicatorSettings.height < _hourHeight,
+      "hourIndicator height must be less than minuteHeight * 60",
+    );
 
-    _halfHourIndicatorSettings = widget.halfHourIndicatorSettings ??
+    _halfHourIndicatorSettings =
+        widget.halfHourIndicatorSettings ??
         HourIndicatorSettings(
           height: widget.heightPerMinute,
           color: context.dayViewColors.halfHourLineColor,
           offset: 5,
         );
 
-    assert(_halfHourIndicatorSettings.height < _hourHeight,
-        "halfHourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _halfHourIndicatorSettings.height < _hourHeight,
+      "halfHourIndicator height must be less than minuteHeight * 60",
+    );
 
-    _quarterHourIndicatorSettings = widget.quarterHourIndicatorSettings ??
+    _quarterHourIndicatorSettings =
+        widget.quarterHourIndicatorSettings ??
         HourIndicatorSettings(
           height: widget.heightPerMinute,
           color: context.dayViewColors.quarterHourLineColor,
           offset: 5,
         );
 
-    assert(_quarterHourIndicatorSettings.height < _hourHeight,
-        "quarterHourIndicator height must be less than minuteHeight * 60");
+    assert(
+      _quarterHourIndicatorSettings.height < _hourHeight,
+      "quarterHourIndicator height must be less than minuteHeight * 60",
+    );
   }
 
   void _calculateHeights() {
@@ -804,28 +831,27 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
     required double width,
     required double heightPerMinute,
     required MinuteSlotSize minuteSlotSize,
-  }) =>
-      DefaultPressDetector(
-        date: date,
-        height: height,
-        width: width,
-        heightPerMinute: heightPerMinute,
-        minuteSlotSize: minuteSlotSize,
-        onDateTap: widget.onDateTap,
-        onDateLongPress: widget.onDateLongPress,
-        startHour: widget.startHour,
-      );
+  }) => DefaultPressDetector(
+    date: date,
+    height: height,
+    width: width,
+    heightPerMinute: heightPerMinute,
+    minuteSlotSize: minuteSlotSize,
+    onDateTap: widget.onDateTap,
+    onDateLongPress: widget.onDateLongPress,
+    startHour: widget.startHour,
+  );
 
   /// Default timeline builder this builder will be used if
   /// [widget.eventTileBuilder] is null
   Widget _defaultTimeLineBuilder(DateTime date) => DefaultTimeLineMark(
-        date: date,
-        timeStringBuilder: widget.timeStringBuilder,
-        markingStyle: TextStyle(
-          color: context.dayViewColors.timelineTextColor,
-          fontSize: 15.0,
-        ),
-      );
+    date: date,
+    timeStringBuilder: widget.timeStringBuilder,
+    markingStyle: TextStyle(
+      color: context.dayViewColors.timelineTextColor,
+      fontSize: 15.0,
+    ),
+  );
 
   /// Default timeline builder. This builder will be used if
   /// [widget.eventTileBuilder] is null
@@ -835,14 +861,13 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
     Rect boundary,
     DateTime startDuration,
     DateTime endDuration,
-  ) =>
-      DefaultEventTile(
-        date: date,
-        events: events,
-        boundary: boundary,
-        startDuration: startDuration,
-        endDuration: endDuration,
-      );
+  ) => DefaultEventTile(
+    date: date,
+    events: events,
+    boundary: boundary,
+    startDuration: startDuration,
+    endDuration: endDuration,
+  );
 
   /// Default view header builder. This builder will be used if
   /// [widget.dayTitleBuilder] is null.
@@ -871,7 +896,8 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
           jumpToDate(selectedDate);
         }
       },
-      headerStyle: widget.headerStyle ??
+      headerStyle:
+          widget.headerStyle ??
           HeaderStyle(
             decoration: BoxDecoration(
               color: context.dayViewColors.headerBackgroundColor,
@@ -891,14 +917,15 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   }
 
   Widget _defaultFullDayEventBuilder(
-          List<CalendarEventData<T>> events, DateTime date) =>
-      FullDayEventView(
-        events: events,
-        date: date,
-        onEventTap: widget.onEventTap,
-        onEventDoubleTap: widget.onEventDoubleTap,
-        onEventLongPress: widget.onEventLongTap,
-      );
+    List<CalendarEventData<T>> events,
+    DateTime date,
+  ) => FullDayEventView(
+    events: events,
+    date: date,
+    onEventTap: widget.onEventTap,
+    onEventDoubleTap: widget.onEventDoubleTap,
+    onEventLongPress: widget.onEventLongTap,
+  );
 
   HourLinePainter _defaultHourLinePainter(
     Color lineColor,
@@ -1000,8 +1027,9 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   double _offsetForDuration(Duration startDuration) {
     final offSetForSingleMinute = _height / 24 / 60;
     final startDurationInMinutes = startDuration.inMinutes;
-    final minuteOffset =
-        startDurationInMinutes > 3600 ? 3600 : startDurationInMinutes;
+    final minuteOffset = startDurationInMinutes > 3600
+        ? 3600
+        : startDurationInMinutes;
     return offSetForSingleMinute * minuteOffset;
   }
 
@@ -1012,9 +1040,9 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   ///
   /// See also: [previousPage], [jumpToDate], [animateToDate]
   void nextPage({Duration? duration, Curve? curve}) => _pageController.nextPage(
-        duration: duration ?? widget.pageTransitionDuration,
-        curve: curve ?? widget.pageTransitionCurve,
-      );
+    duration: duration ?? widget.pageTransitionDuration,
+    curve: curve ?? widget.pageTransitionCurve,
+  );
 
   /// Animate to previous page (previous day).
   ///
@@ -1049,9 +1077,11 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   ///
   /// See also: [animateToDate], [jumpToPage]
   Future<void> animateToPage(int page, {Duration? duration, Curve? curve}) =>
-      _pageController.animateToPage(page,
-          duration: duration ?? widget.pageTransitionDuration,
-          curve: curve ?? widget.pageTransitionCurve);
+      _pageController.animateToPage(
+        page,
+        duration: duration ?? widget.pageTransitionDuration,
+        curve: curve ?? widget.pageTransitionCurve,
+      );
 
   /// Returns current page index (number of days since [DayView.minDay]).
   int get currentPage => _currentIndex;
@@ -1086,8 +1116,11 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   ///
   /// Throws an exception if [date] is outside the [DayView.minDay] to
   /// [DayView.maxDay] range.
-  Future<void> animateToDate(DateTime date,
-      {Duration? duration, Curve? curve}) async {
+  Future<void> animateToDate(
+    DateTime date, {
+    Duration? duration,
+    Curve? curve,
+  }) async {
     if (date.isBefore(_minDate) || date.isAfter(_maxDate)) {
       throw "Invalid date selected.";
     }
@@ -1143,8 +1176,11 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
   ///   duration: Duration(milliseconds: 300),
   /// );
   /// ```
-  Future<void> animateToEvent(CalendarEventData<T> event,
-      {Duration? duration, Curve? curve}) async {
+  Future<void> animateToEvent(
+    CalendarEventData<T> event, {
+    Duration? duration,
+    Curve? curve,
+  }) async {
     await animateToDate(event.date, duration: duration, curve: curve);
     await _scrollConfiguration.setScrollEvent(
       event: event,
@@ -1178,11 +1214,7 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
     Curve curve = Curves.linear,
   }) async {
     final offset = _offsetForDuration(startDuration);
-    animateTo(
-      offset.toDouble(),
-      duration: duration,
-      curve: curve,
-    );
+    animateTo(offset.toDouble(), duration: duration, curve: curve);
   }
 
   /// Animate to specific scroll controller offset
@@ -1203,11 +1235,7 @@ class DayViewState<T extends Object?> extends State<DayView<T>> {
     Duration duration = const Duration(milliseconds: 200),
     Curve curve = Curves.linear,
   }) {
-    _scrollController.animateTo(
-      offset,
-      duration: duration,
-      curve: curve,
-    );
+    _scrollController.animateTo(offset, duration: duration, curve: curve);
   }
 
   /// Returns the current visible date in day view.

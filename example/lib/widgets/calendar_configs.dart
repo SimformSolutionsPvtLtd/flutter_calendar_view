@@ -1,5 +1,5 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../enumerations.dart';
 import '../extension.dart';
@@ -165,9 +165,8 @@ class _CalendarConfigState extends State<CalendarConfig> {
                 SizedBox(height: 20),
                 AddOrEditEventForm(
                   onEventAdd: (event) {
-                    CalendarControllerProvider.of(
-                      context,
-                    ).controller.add(event);
+                    CalendarControllerProvider.of(context).controller
+                        .add(event);
                   },
                 ),
               ],

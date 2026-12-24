@@ -79,11 +79,7 @@ void testDatesOfWeek(DateTime firstDay, List<DateTime> result) {
 /// a first day of the week.
 void testAllFirstDayOfTheWeek(DateTime date) {
   for (var i = 0; i < 7; i++) {
-    final testDate = DateTime(
-      date.year,
-      date.month,
-      date.day + i,
-    );
+    final testDate = DateTime(date.year, date.month, date.day + i);
 
     testFirstDayOfTheWeekForAllWeekDays(testDate);
   }
@@ -108,11 +104,7 @@ void testFirstDayOfTheWeekForAllWeekDays(DateTime firstDayOfTheWeek) {
 /// day of the week.
 void testAllLastDayOfTheWeek(DateTime date) {
   for (var i = 0; i < 7; i++) {
-    final testDate = DateTime(
-      date.year,
-      date.month,
-      date.day + i,
-    );
+    final testDate = DateTime(date.year, date.month, date.day + i);
 
     testLastDayOfTheWeekForAllWeekDays(testDate);
   }
@@ -133,7 +125,10 @@ void testLastDayOfTheWeekForAllWeekDays(DateTime lastDayOfTheWeek) {
 
 DateTime getWeekStartDay(DateTime date, WeekDays start) {
   final weekStartDay = DateTime(
-      date.year, date.month, date.day - (date.weekday - start.index - 1) % 7);
+    date.year,
+    date.month,
+    date.day - (date.weekday - start.index - 1) % 7,
+  );
   return DateTime(weekStartDay.year, weekStartDay.month, weekStartDay.day);
 }
 

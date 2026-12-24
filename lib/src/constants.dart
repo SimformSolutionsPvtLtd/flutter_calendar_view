@@ -20,7 +20,11 @@ class Constants {
   static const Color headerBackground = Color(0xFFDCF0FF);
 
   static Color get randomColor {
-    return Color.fromRGBO(_random.nextInt(_maxColor),
-        _random.nextInt(_maxColor), _random.nextInt(_maxColor), 1);
+    return Color.fromRGBO(
+      _random.nextInt(_maxColor),
+      _random.nextInt(_maxColor),
+      _random.nextInt(_maxColor),
+      1,
+    );
   }
 }

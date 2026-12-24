@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calendar_view.dart';
 
@@ -17,20 +17,18 @@ class HourIndicatorSettings {
   final int startHour;
 
   /// Settings for hour lines
-  const HourIndicatorSettings(
-      {this.height = 1.0,
-      this.offset = 0.0,
-      this.color = Colors.grey,
-      this.lineStyle = LineStyle.solid,
-      this.dashWidth = 4,
-      this.dashSpaceWidth = 4,
-      this.startHour = 0})
-      : assert(height >= 0, "Height must be greater than or equal to 0.");
+  const HourIndicatorSettings({
+    this.height = 1.0,
+    this.offset = 0.0,
+    this.color = Colors.grey,
+    this.lineStyle = LineStyle.solid,
+    this.dashWidth = 4,
+    this.dashSpaceWidth = 4,
+    this.startHour = 0,
+  }) : assert(height >= 0, "Height must be greater than or equal to 0.");
 
-  factory HourIndicatorSettings.none() => HourIndicatorSettings(
-        color: Colors.transparent,
-        height: 0.0,
-      );
+  factory HourIndicatorSettings.none() =>
+      HourIndicatorSettings(color: Colors.transparent, height: 0.0);
 }
 
 /// Settings for divider between FullDay events and weekdays header
@@ -57,17 +55,13 @@ class DividerSettings {
     this.color = Colors.grey,
     this.indent = 0.0,
     this.endIndent = 0.0,
-  })  : assert(thickness >= 0, "Thickness must be greater than or equal to 0."),
-        assert(height >= 0, "Height must be greater than or equal to 0."),
-        assert(indent >= 0, "Indent must be greater than or equal to 0."),
-        assert(
-            endIndent >= 0, "End indent must be greater than or equal to 0.");
+  }) : assert(thickness >= 0, "Thickness must be greater than or equal to 0."),
+       assert(height >= 0, "Height must be greater than or equal to 0."),
+       assert(indent >= 0, "Indent must be greater than or equal to 0."),
+       assert(endIndent >= 0, "End indent must be greater than or equal to 0.");
 
-  factory DividerSettings.none() => DividerSettings(
-        color: Colors.transparent,
-        thickness: 0.0,
-        height: 0.0,
-      );
+  factory DividerSettings.none() =>
+      DividerSettings(color: Colors.transparent, thickness: 0.0, height: 0.0);
 }
 
 /// Settings for live time line
@@ -132,11 +126,11 @@ class LiveTimeIndicatorSettings {
   }) : assert(height >= 0, "Height must be greater than or equal to 0.");
 
   factory LiveTimeIndicatorSettings.none() => LiveTimeIndicatorSettings(
-        color: Colors.transparent,
-        height: 0.0,
-        offset: 0.0,
-        showBullet: false,
-      );
+    color: Colors.transparent,
+    height: 0.0,
+    offset: 0.0,
+    showBullet: false,
+  );
 }
 
 /// Set `frequency = RepeatFrequency.daily` to repeat every day
@@ -223,21 +217,13 @@ class RecurrenceSettings {
     var nextDate = startDate;
 
     while (repetition > 0) {
-      nextDate = DateTime(
-        nextDate.year,
-        nextDate.month + 1,
-        nextDate.day,
-      );
+      nextDate = DateTime(nextDate.year, nextDate.month + 1, nextDate.day);
 
       // Adjust the date if the resulting month does not have the same day
       // as the start date
       // Example: DateTime(2024, 10 + 1, 31) gives 2024-12-01
       if (nextDate.day != startDate.day) {
-        nextDate = DateTime(
-          nextDate.year,
-          nextDate.month,
-          startDate.day,
-        );
+        nextDate = DateTime(nextDate.year, nextDate.month, startDate.day);
       }
       repetition--;
     }
@@ -316,9 +302,7 @@ class RecurrenceSettings {
 
       // If month changes that means that date does not exist in given year
       if (newDate.month != startDate.month) {
-        nextDate = DateTime(
-          newDate.year,
-        );
+        nextDate = DateTime(newDate.year);
         continue;
       }
       nextDate = newDate;

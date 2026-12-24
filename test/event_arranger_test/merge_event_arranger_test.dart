@@ -16,41 +16,31 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 1)),
-          endTime: now.add(
-            Duration(hours: 2),
-          ),
+          endTime: now.add(Duration(hours: 2)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 2, minutes: 15)),
-          endTime: now.add(
-            Duration(hours: 3),
-          ),
+          endTime: now.add(Duration(hours: 3)),
         ),
         CalendarEventData(
           title: 'Event 3',
           date: now,
           startTime: now.add(Duration(hours: 3, minutes: 15)),
-          endTime: now.add(
-            Duration(hours: 4),
-          ),
+          endTime: now.add(Duration(hours: 4)),
         ),
         CalendarEventData(
           title: 'Event 4',
           date: now,
           startTime: now.add(Duration(hours: 4, minutes: 15)),
-          endTime: now.add(
-            Duration(hours: 5),
-          ),
+          endTime: now.add(Duration(hours: 5)),
         ),
         CalendarEventData(
           title: 'Event 5',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 13),
-          ),
+          endTime: now.add(Duration(hours: 13)),
         ),
       ];
 
@@ -71,17 +61,13 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 8)),
-          endTime: now.add(
-            Duration(hours: 10),
-          ),
+          endTime: now.add(Duration(hours: 10)),
         ),
       ];
 
@@ -102,17 +88,13 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 8)),
-          endTime: now.add(
-            Duration(hours: 10),
-          ),
+          endTime: now.add(Duration(hours: 10)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
       ];
 
@@ -133,17 +115,13 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 8)),
-          endTime: now.add(
-            Duration(hours: 14),
-          ),
+          endTime: now.add(Duration(hours: 14)),
         ),
       ];
 
@@ -164,17 +142,13 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 8)),
-          endTime: now.add(
-            Duration(hours: 14),
-          ),
+          endTime: now.add(Duration(hours: 14)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
       ];
 
@@ -195,17 +169,13 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 10)),
-          endTime: now.add(
-            Duration(hours: 12),
-          ),
+          endTime: now.add(Duration(hours: 12)),
         ),
       ];
 
@@ -226,49 +196,37 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 1)),
-          endTime: now.add(
-            Duration(hours: 2),
-          ),
+          endTime: now.add(Duration(hours: 2)),
         ),
         CalendarEventData(
           title: 'Event 4',
           date: now,
           startTime: now.add(Duration(hours: 7)),
-          endTime: now.add(
-            Duration(hours: 11),
-          ),
+          endTime: now.add(Duration(hours: 11)),
         ),
         CalendarEventData(
           title: 'Event 6',
           date: now,
           startTime: now.add(Duration(hours: 3)),
-          endTime: now.add(
-            Duration(hours: 3, minutes: 30),
-          ),
+          endTime: now.add(Duration(hours: 3, minutes: 30)),
         ),
         CalendarEventData(
           title: 'Event 5',
           date: now,
           startTime: now.add(Duration(hours: 1, minutes: 15)),
-          endTime: now.add(
-            Duration(hours: 2, minutes: 15),
-          ),
+          endTime: now.add(Duration(hours: 2, minutes: 15)),
         ),
         CalendarEventData(
           title: 'Event 3',
           date: now,
           startTime: now.add(Duration(hours: 5)),
-          endTime: now.add(
-            Duration(hours: 6),
-          ),
+          endTime: now.add(Duration(hours: 6)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 8)),
-          endTime: now.add(
-            Duration(hours: 9),
-          ),
+          endTime: now.add(Duration(hours: 9)),
         ),
       ];
 
@@ -289,57 +247,47 @@ void main() {
           title: 'Event 1',
           date: now,
           startTime: now.add(Duration(hours: 1)),
-          endTime: now.add(
-            Duration(hours: 2),
-          ),
+          endTime: now.add(Duration(hours: 2)),
         ),
         CalendarEventData(
           title: 'Event 2',
           date: now,
           startTime: now.add(Duration(hours: 4)),
-          endTime: now.add(
-            Duration(hours: 5),
-          ),
+          endTime: now.add(Duration(hours: 5)),
         ),
         CalendarEventData(
           title: 'Event 3',
           date: now,
           startTime: now.add(Duration(hours: 2)),
-          endTime: now.add(
-            Duration(hours: 6),
-          ),
+          endTime: now.add(Duration(hours: 6)),
         ),
         CalendarEventData(
           title: 'Event 4',
           date: now,
           startTime: now.add(Duration(hours: 7)),
-          endTime: now.add(
-            Duration(hours: 10),
-          ),
+          endTime: now.add(Duration(hours: 10)),
         ),
         CalendarEventData(
           title: 'Event 5',
           date: now,
           startTime: now.add(Duration(hours: 5)),
-          endTime: now.add(
-            Duration(hours: 7),
-          ),
+          endTime: now.add(Duration(hours: 7)),
         ),
         CalendarEventData(
           title: 'Event 6',
           date: now,
           startTime: now.add(Duration(hours: 3)),
-          endTime: now.add(
-            Duration(hours: 6),
-          ),
+          endTime: now.add(Duration(hours: 6)),
         ),
       ];
 
       final mergedEvents = MergeEventArranger().arrange(
         events: events
-          ..sort((e1, e2) =>
-              (e1.startTime?.getTotalMinutes ?? 0) -
-              (e2.startTime?.getTotalMinutes ?? 0)),
+          ..sort(
+            (e1, e2) =>
+                (e1.startTime?.getTotalMinutes ?? 0) -
+                (e2.startTime?.getTotalMinutes ?? 0),
+          ),
         height: height,
         width: width,
         heightPerMinute: heightPerMinute,
@@ -357,25 +305,23 @@ void main() {
             title: 'Event 1',
             date: now,
             startTime: now.add(Duration(hours: 1)),
-            endTime: now.add(
-              Duration(hours: 2),
-            ),
+            endTime: now.add(Duration(hours: 2)),
           ),
           CalendarEventData(
             title: 'Event 2',
             date: now,
             startTime: now.add(Duration(hours: 2)),
-            endTime: now.add(
-              Duration(hours: 3),
-            ),
+            endTime: now.add(Duration(hours: 3)),
           ),
         ];
 
         final mergedEvents = MergeEventArranger(includeEdges: false).arrange(
           events: events
-            ..sort((e1, e2) =>
-                (e1.startTime?.getTotalMinutes ?? 0) -
-                (e2.startTime?.getTotalMinutes ?? 0)),
+            ..sort(
+              (e1, e2) =>
+                  (e1.startTime?.getTotalMinutes ?? 0) -
+                  (e2.startTime?.getTotalMinutes ?? 0),
+            ),
           height: height,
           width: width,
           heightPerMinute: heightPerMinute,
@@ -392,25 +338,23 @@ void main() {
             title: 'Event 1',
             date: now,
             startTime: now.add(Duration(hours: 2)),
-            endTime: now.add(
-              Duration(hours: 3),
-            ),
+            endTime: now.add(Duration(hours: 3)),
           ),
           CalendarEventData(
             title: 'Event 2',
             date: now,
             startTime: now.add(Duration(hours: 1)),
-            endTime: now.add(
-              Duration(hours: 2),
-            ),
+            endTime: now.add(Duration(hours: 2)),
           ),
         ];
 
         final mergedEvents = MergeEventArranger(includeEdges: false).arrange(
           events: events
-            ..sort((e1, e2) =>
-                (e1.startTime?.getTotalMinutes ?? 0) -
-                (e2.startTime?.getTotalMinutes ?? 0)),
+            ..sort(
+              (e1, e2) =>
+                  (e1.startTime?.getTotalMinutes ?? 0) -
+                  (e2.startTime?.getTotalMinutes ?? 0),
+            ),
           height: height,
           width: width,
           heightPerMinute: heightPerMinute,
@@ -428,25 +372,23 @@ void main() {
             title: 'Event 1',
             date: now,
             startTime: now.add(Duration(hours: 1)),
-            endTime: now.add(
-              Duration(hours: 2),
-            ),
+            endTime: now.add(Duration(hours: 2)),
           ),
           CalendarEventData(
             title: 'Event 2',
             date: now,
             startTime: now.add(Duration(hours: 2)),
-            endTime: now.add(
-              Duration(hours: 3),
-            ),
+            endTime: now.add(Duration(hours: 3)),
           ),
         ];
 
         final mergedEvents = MergeEventArranger(includeEdges: true).arrange(
           events: events
-            ..sort((e1, e2) =>
-                (e1.startTime?.getTotalMinutes ?? 0) -
-                (e2.startTime?.getTotalMinutes ?? 0)),
+            ..sort(
+              (e1, e2) =>
+                  (e1.startTime?.getTotalMinutes ?? 0) -
+                  (e2.startTime?.getTotalMinutes ?? 0),
+            ),
           height: height,
           width: width,
           heightPerMinute: heightPerMinute,
@@ -463,25 +405,23 @@ void main() {
             title: 'Event 1',
             date: now,
             startTime: now.add(Duration(hours: 2)),
-            endTime: now.add(
-              Duration(hours: 3),
-            ),
+            endTime: now.add(Duration(hours: 3)),
           ),
           CalendarEventData(
             title: 'Event 2',
             date: now,
             startTime: now.add(Duration(hours: 1)),
-            endTime: now.add(
-              Duration(hours: 2),
-            ),
+            endTime: now.add(Duration(hours: 2)),
           ),
         ];
 
         final mergedEvents = MergeEventArranger(includeEdges: true).arrange(
           events: events
-            ..sort((e1, e2) =>
-                (e1.startTime?.getTotalMinutes ?? 0) -
-                (e2.startTime?.getTotalMinutes ?? 0)),
+            ..sort(
+              (e1, e2) =>
+                  (e1.startTime?.getTotalMinutes ?? 0) -
+                  (e2.startTime?.getTotalMinutes ?? 0),
+            ),
           height: height,
           width: width,
           heightPerMinute: heightPerMinute,
@@ -493,6 +433,6 @@ void main() {
       });
     });
 
-// TODO: add tests for the events where start or end time is not valid.
+    // TODO: add tests for the events where start or end time is not valid.
   });
 }

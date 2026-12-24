@@ -1,16 +1,12 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class LocaleController extends InheritedNotifier<ValueNotifier<String>> {
   LocaleController({
-    required Widget child,
+    required super.child,
     required String initialLocale,
-    Key? key,
-  }) : super(
-         key: key,
-         child: child,
-         notifier: ValueNotifier<String>(initialLocale),
-       );
+    super.key,
+  }) : super(notifier: ValueNotifier<String>(initialLocale));
 
   static LocaleController of(BuildContext context) {
     final result = context

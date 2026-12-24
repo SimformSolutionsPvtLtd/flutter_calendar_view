@@ -29,6 +29,8 @@ For a live web demo, visit [Calendar View Example](https://simformsolutionspvtlt
 
 Follow these steps to add the `calendar_view` package to your Flutter project:
 
+> Requires Flutter 3.47.0 or higher and an app that uses [`material_ui`](https://pub.dev/packages/material_ui) instead of `package:flutter/material.dart`. See [Migrate to `material_ui`](#4-migrate-to-material_ui).
+
 ## Step 1: Add dependency
 
 Add this to your package's `pubspec.yaml` file:
@@ -735,8 +737,7 @@ A static class for managing calendar localizations at runtime.
 
 ```dart
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -788,11 +789,7 @@ class _MyAppState extends State<MyApp> {
           Locale('es'),
           Locale('ar'),
         ],
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(
           appBar: AppBar(
             title: const Text('Calendar Localization Demo'),
@@ -1157,6 +1154,35 @@ MultiDayViewThemeData.light().copyWith(
   weekDayTextColor: Colors.black,
 );
 ```
+
+### 4. Migrate to `material_ui`
+
+`calendar_view` now uses the standalone [`material_ui`](https://pub.dev/packages/material_ui) package instead of `package:flutter/material.dart`, and requires Flutter 3.47.0 / Dart 3.13.0 or higher.
+
+Add `material_ui` to your app:
+
+```bash
+flutter pub add material_ui
+```
+
+Then update the imports, or run `dart fix --apply --code=migrate_design_widgets`:
+
+**Before (≤ 2.x):**
+```dart
+import 'package:flutter/material.dart';
+```
+
+**After (3.0.0+):**
+```dart
+import 'package:material_ui/material_ui.dart';
+```
+
+If your app stays on `package:flutter/material.dart`:
+
+- Adding theme data such as `MonthViewThemeData` to `ThemeData.extensions` does not compile.
+- The calendar views throw `No Material widget found` at runtime.
+
+If you import `flutter_localizations`, remove that import and use `GlobalMaterialLocalizations.delegates` from `material_ui`.
 
 ## Migrate from `1.x.x` to latest
 ### ⚠ Note

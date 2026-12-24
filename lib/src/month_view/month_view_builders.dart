@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../calendar_view.dart';
 
@@ -43,8 +43,10 @@ class MonthViewBuilders<T extends Object?> {
     this.onEventDoubleTapDetails,
     this.onHasReachedEnd,
     this.onHasReachedStart,
-  }) : assert(!(onHeaderTitleTap != null && headerBuilder != null),
-            "can't use [onHeaderTitleTap] & [headerBuilder] simultaneously");
+  }) : assert(
+         !(onHeaderTitleTap != null && headerBuilder != null),
+         "can't use [onHeaderTitleTap] & [headerBuilder] simultaneously",
+       );
 
   /// A function that returns a [Widget] that determines appearance of
   /// each cell in month calendar.

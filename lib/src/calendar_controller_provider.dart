@@ -13,21 +13,23 @@ class CalendarControllerProvider<T extends Object?> extends InheritedWidget {
   /// Use this widget to provide same controller object to all calendar
   /// view widgets and synchronize events between them.
   const CalendarControllerProvider({
-    Key? key,
+    super.key,
     required this.controller,
-    required Widget child,
-  }) : super(key: key, child: child);
+    required super.child,
+  });
 
   static CalendarControllerProvider<T> of<T extends Object?>(
-      BuildContext context) {
+    BuildContext context,
+  ) {
     final result = context
         .dependOnInheritedWidgetOfExactType<CalendarControllerProvider<T>>();
     assert(
-        result != null,
-        'No CalendarControllerProvider<$T> found in context. '
-        'To solve this issue either wrap material app with '
-        '\'CalendarControllerProvider<$T>\' or provide controller argument in '
-        'respected calendar view class.');
+      result != null,
+      'No CalendarControllerProvider<$T> found in context. '
+      'To solve this issue either wrap material app with '
+      '\'CalendarControllerProvider<$T>\' or provide controller argument in '
+      'respected calendar view class.',
+    );
     return result!;
   }
 

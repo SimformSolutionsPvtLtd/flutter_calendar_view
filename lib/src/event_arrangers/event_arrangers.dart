@@ -4,7 +4,7 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calendar_event_data.dart';
 import '../constants.dart';
@@ -81,14 +81,14 @@ class OrganizedCalendarEventData<T extends Object?> {
   });
 
   OrganizedCalendarEventData.empty()
-      : startDuration = DateTime.now(),
-        endDuration = DateTime.now(),
-        right = 0,
-        left = 0,
-        events = const [],
-        top = 0,
-        bottom = 0,
-        calendarViewDate = DateTime.now();
+    : startDuration = DateTime.now(),
+      endDuration = DateTime.now(),
+      right = 0,
+      left = 0,
+      events = const [],
+      top = 0,
+      bottom = 0,
+      calendarViewDate = DateTime.now();
 
   OrganizedCalendarEventData<T> getWithUpdatedRight(double right) =>
       OrganizedCalendarEventData<T>(

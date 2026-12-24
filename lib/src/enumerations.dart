@@ -50,23 +50,13 @@ enum LineStyle {
 }
 
 /// Defines reoccurrence of event: Daily, weekly, monthly or yearly
-enum RepeatFrequency {
-  doNotRepeat,
-  daily,
-  weekly,
-  monthly,
-  yearly,
-}
+enum RepeatFrequency { doNotRepeat, daily, weekly, monthly, yearly }
 
 /// Defines reoccurrence event ends on:
 /// `never` to repeat without any end date specified,
 /// `onDate` to repeat till date specified
 /// `after` repeat till defined number of occurrence.
-enum RecurrenceEnd {
-  never,
-  onDate,
-  after,
-}
+enum RecurrenceEnd { never, onDate, after }
 
 /// Specifies the scope of deletion for recurring events in a calendar.
 ///
@@ -78,8 +68,4 @@ enum RecurrenceEnd {
 /// of the event.
 /// - [DeleteEvent.following] - Deletes the current and all future instances
 ///   of the recurring event.
-enum DeleteEvent {
-  all,
-  current,
-  following,
-}
+enum DeleteEvent { all, current, following }

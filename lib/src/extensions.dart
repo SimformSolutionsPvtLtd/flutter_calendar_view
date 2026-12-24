@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calendar_view.dart';
 import 'constants.dart';
@@ -31,10 +31,11 @@ extension DateTimeExtensions on DateTime {
   }
 
   /// Gets difference of days between [date] and calling object.
-  int getDayDifference(DateTime date) => DateTime.utc(year, month, day)
-      .difference(DateTime.utc(date.year, date.month, date.day))
-      .inDays
-      .abs();
+  int getDayDifference(DateTime date) => DateTime.utc(
+    year,
+    month,
+    day,
+  ).difference(DateTime.utc(date.year, date.month, date.day)).inDays.abs();
 
   /// Gets difference of weeks between [date] and calling object.
   int getWeekDifference(DateTime date, {WeekDays start = WeekDays.monday}) =>
@@ -46,10 +47,11 @@ extension DateTimeExtensions on DateTime {
           .ceil();
 
   /// Gets difference of multi-day between [date] and calling object.
-  int getMultiDayDifference(
-      {required DateTime startDate,
-      required DateTime endDate,
-      daysInView = 3}) {
+  int getMultiDayDifference({
+    required DateTime startDate,
+    required DateTime endDate,
+    daysInView = 3,
+  }) {
     final daysDifference =
         startDate.withoutTime.difference(endDate.withoutTime).inDays.abs() + 1;
 
@@ -57,8 +59,11 @@ extension DateTimeExtensions on DateTime {
   }
 
   /// Returns the list of [DateTime] for given [index] and [daysInView].
-  List<DateTime> getMultiDateRangeList(DateTime startDate, int index,
-      {int daysInView = 3}) {
+  List<DateTime> getMultiDateRangeList(
+    DateTime startDate,
+    int index, {
+    int daysInView = 3,
+  }) {
     DateTime baseDate = startDate.add(Duration(days: index * daysInView));
     return List.generate(daysInView, (i) => baseDate.add(Duration(days: i)));
   }
@@ -83,20 +88,25 @@ extension DateTimeExtensions on DateTime {
     // adding 1 in index. So, new formula with WeekDays is,
     //    difference = (weekdays - (start.index + 1))%7
     //
-    final startDay =
-        DateTime(year, month, day - (weekday - start.index - 1) % 7);
+    final startDay = DateTime(
+      year,
+      month,
+      day - (weekday - start.index - 1) % 7,
+    );
     // Generate weekdays with weekends or without weekends
-    final days = List.generate(
-      7,
-      (index) => DateTime(startDay.year, startDay.month, startDay.day + index),
-    )
-        .where(
-          (date) =>
-              showWeekEnds ||
-              (date.weekday != DateTime.saturday &&
-                  date.weekday != DateTime.sunday),
-        )
-        .toList();
+    final days =
+        List.generate(
+              7,
+              (index) =>
+                  DateTime(startDay.year, startDay.month, startDay.day + index),
+            )
+            .where(
+              (date) =>
+                  showWeekEnds ||
+                  (date.weekday != DateTime.saturday &&
+                      date.weekday != DateTime.sunday),
+            )
+            .toList();
     return days;
   }
 
@@ -123,11 +133,9 @@ extension DateTimeExtensions on DateTime {
   }
 
   /// Returns the last date of week containing the current date
-  DateTime lastDayOfMultiDay({
-    required DateTime endDate,
-    int daysInView = 3,
-  }) {
-    final diffDays = endDate.withoutTime
+  DateTime lastDayOfMultiDay({required DateTime endDate, int daysInView = 3}) {
+    final diffDays =
+        endDate.withoutTime
             .difference(DateTime.now().withoutTime)
             .inDays
             .abs() +
@@ -153,13 +161,14 @@ extension DateTimeExtensions on DateTime {
     final monthDays = <DateTime>[];
     // Start is the first weekday for each week in a month
     for (var i = 1, start = 1; i < 7; i++, start += 7) {
-      final datesInWeek =
-          DateTime(year, month, start).datesOfWeek(start: startDay).where(
-                (day) =>
-                    showWeekends ||
-                    (day.weekday != DateTime.saturday &&
-                        day.weekday != DateTime.sunday),
-              );
+      final datesInWeek = DateTime(year, month, start)
+          .datesOfWeek(start: startDay)
+          .where(
+            (day) =>
+                showWeekends ||
+                (day.weekday != DateTime.saturday &&
+                    day.weekday != DateTime.sunday),
+          );
       // Check does every date of week belongs to different month
       final allDatesNotInCurrentMonth = datesInWeek.every((date) {
         return date.month != month;
@@ -183,13 +192,8 @@ extension DateTimeExtensions on DateTime {
 
   /// Returns a new [DateTime] object with hour and minutes calculated from
   /// [totalMinutes].
-  DateTime copyFromMinutes([int totalMinutes = 0]) => DateTime(
-        year,
-        month,
-        day,
-        totalMinutes ~/ 60,
-        totalMinutes % 60,
-      );
+  DateTime copyFromMinutes([int totalMinutes = 0]) =>
+      DateTime(year, month, day, totalMinutes ~/ 60, totalMinutes % 60);
 
   /// Returns [DateTime] without timestamp.
   DateTime get withoutTime => DateTime(year, month, day);
@@ -206,8 +210,9 @@ extension DateTimeExtensions on DateTime {
   bool get isDayStart => hour == 0 && minute == 0;
 
   @Deprecated(
-      "This extension is not being used in this package and will be removed "
-      "in next major release. Please use withoutTime instead.")
+    "This extension is not being used in this package and will be removed "
+    "in next major release. Please use withoutTime instead.",
+  )
   DateTime get dateYMD => DateTime(year, month, day);
 }
 
@@ -224,12 +229,13 @@ extension ColorExtension on Color {
 
 extension MaterialColorExtension on MaterialColor {
   @Deprecated(
-      "This extension is not being used in this package and will be removed "
-      "in next major release.")
+    "This extension is not being used in this package and will be removed "
+    "in next major release.",
+  )
   Color get accent =>
       (blue / 2 >= 255 / 2 || red / 2 >= 255 / 2 || green / 2 >= 255 / 2)
-          ? Colors.black
-          : Colors.white;
+      ? Colors.black
+      : Colors.white;
 }
 
 extension MinutesExtension on MinuteSlotSize {

@@ -1,17 +1,16 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('MonthView selectedDate', () {
-    testWidgets('tracks tapped date internally when selectedDate is null',
-        (tester) async {
+    testWidgets('tracks tapped date internally when selectedDate is null', (
+      tester,
+    ) async {
       DateTime? tappedDate;
 
       await tester.pumpWidget(
-        _buildMonthView(
-          onCellTap: (_, date) => tappedDate = date,
-        ),
+        _buildMonthView(onCellTap: (_, date) => tappedDate = date),
       );
       await tester.pumpAndSettle();
 
@@ -71,20 +70,21 @@ Widget _buildMonthView({
           ),
           monthViewBuilders: MonthViewBuilders<Object?>(
             onCellTap: onCellTap,
-            cellBuilder: (
-              date,
-              events,
-              isToday,
-              isInMonth,
-              isSelected,
-              hideDaysNotInMonth,
-            ) {
-              return Center(
-                child: Text(
-                  '${date.year}-${date.month}-${date.day}-${isSelected ? 'selected' : 'idle'}',
-                ),
-              );
-            },
+            cellBuilder:
+                (
+                  date,
+                  events,
+                  isToday,
+                  isInMonth,
+                  isSelected,
+                  hideDaysNotInMonth,
+                ) {
+                  return Center(
+                    child: Text(
+                      '${date.year}-${date.month}-${date.day}-${isSelected ? 'selected' : 'idle'}',
+                    ),
+                  );
+                },
           ),
         ),
       ),

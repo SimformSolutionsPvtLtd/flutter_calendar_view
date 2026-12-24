@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../extensions.dart';
@@ -10,7 +10,7 @@ import '../extensions.dart';
 class MonthView<T extends Object?> extends StatefulWidget {
   /// Main [Widget] to display month view.
   const MonthView({
-    Key? key,
+    super.key,
     this.monthViewStyle = const MonthViewStyle(),
     this.monthViewBuilders = const MonthViewBuilders(),
     this.monthViewThemeSettings = const MonthViewThemeSettings(),
@@ -19,7 +19,7 @@ class MonthView<T extends Object?> extends StatefulWidget {
     this.selectedDate,
     this.multiDateSelectionRange = const {},
     this.multiDateSelectionColor,
-  }) : super(key: key);
+  });
 
   /// A required parameters that controls events for month view.
   ///
@@ -153,7 +153,8 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
 
     if (newController != _controller) {
@@ -162,7 +163,6 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
       _controller!
         // Removes existing callback.
         ..removeListener(_reloadCallback)
-
         // Reloads the view if there is any change in controller or
         // user adds new events.
         ..addListener(_reloadCallback);
@@ -176,7 +176,8 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
     super.didUpdateWidget(oldWidget);
 
     // Update controller.
-    final newController = widget.controller ??
+    final newController =
+        widget.controller ??
         CalendarControllerProvider.of<T>(context).controller;
     _monthViewStyle = widget.monthViewStyle;
     _monthViewBuilders = widget.monthViewBuilders;
@@ -236,27 +237,35 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
     if (isFirstPage && isLastPage) {
       // Only one page - trigger both callbacks based on swipe direction
       if (isSwipingToPrevious) {
-        widget.monthViewBuilders.onHasReachedStart
-            ?.call(_currentDate, _currentIndex);
+        widget.monthViewBuilders.onHasReachedStart?.call(
+          _currentDate,
+          _currentIndex,
+        );
       } else if (isSwipingToNext) {
-        widget.monthViewBuilders.onHasReachedEnd
-            ?.call(_currentDate, _currentIndex);
+        widget.monthViewBuilders.onHasReachedEnd?.call(
+          _currentDate,
+          _currentIndex,
+        );
       }
     } else if (isFirstPage) {
       // First page - can go next, but swiping to previous triggers callback
       if (isSwipingToNext) {
         nextPage();
       } else if (isSwipingToPrevious) {
-        widget.monthViewBuilders.onHasReachedStart
-            ?.call(_currentDate, _currentIndex);
+        widget.monthViewBuilders.onHasReachedStart?.call(
+          _currentDate,
+          _currentIndex,
+        );
       }
     } else if (isLastPage) {
       // Last page - can go previous, but swiping to next triggers callback
       if (isSwipingToPrevious) {
         previousPage();
       } else if (isSwipingToNext) {
-        widget.monthViewBuilders.onHasReachedEnd
-            ?.call(_currentDate, _currentIndex);
+        widget.monthViewBuilders.onHasReachedEnd?.call(
+          _currentDate,
+          _currentIndex,
+        );
       }
     }
   }
@@ -275,10 +284,7 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: _width,
-              child: _headerBuilder(_currentDate),
-            ),
+            SizedBox(width: _width, child: _headerBuilder(_currentDate)),
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -304,8 +310,9 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
                             (index) => Expanded(
                               child: SizedBox(
                                 width: _cellWidth,
-                                child:
-                                    _weekBuilder(weekDays[index].weekday - 1),
+                                child: _weekBuilder(
+                                  weekDays[index].weekday - 1,
+                                ),
                               ),
                             ),
                           ),
@@ -323,12 +330,12 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
 
                             final _cellAspectRatio =
                                 _monthViewStyle.useAvailableVerticalSpace
-                                    ? calculateCellAspectRatio(
-                                        height: constraints.maxHeight,
-                                        daysInMonth: dates.length,
-                                        columnCount: columnCount,
-                                      )
-                                    : _monthViewStyle.cellAspectRatio;
+                                ? calculateCellAspectRatio(
+                                    height: constraints.maxHeight,
+                                    daysInMonth: dates.length,
+                                    columnCount: columnCount,
+                                  )
+                                : _monthViewStyle.cellAspectRatio;
 
                             return SizedBox(
                               height: _height,
@@ -541,7 +548,8 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
       date: date,
       dateStringBuilder: _monthViewBuilders.headerStringBuilder,
       onNextMonth: nextPage,
-      headerStyle: _monthViewThemeSettings.headerStyle ??
+      headerStyle:
+          _monthViewThemeSettings.headerStyle ??
           HeaderStyle(
             decoration: BoxDecoration(
               color: context.monthViewColors.headerBackgroundColor,
@@ -594,18 +602,18 @@ class MonthViewState<T extends Object?> extends State<MonthView<T>> {
     final highlightedTitleColor = isSelected
         ? _monthViewThemeSettings.selectedTitleColor
         : hideDaysNotInMonth
-            ? _monthViewThemeSettings.cellsNotInMonthHighlightedTitleColor
-            : _monthViewThemeSettings.cellsInMonthHighlightedTitleColor;
+        ? _monthViewThemeSettings.cellsNotInMonthHighlightedTitleColor
+        : _monthViewThemeSettings.cellsInMonthHighlightedTitleColor;
     final highlightColor = isSelected
         ? _monthViewThemeSettings.selectedHighlightColor
         : hideDaysNotInMonth
-            ? themeColor.cellHighlightColor
-            : _monthViewThemeSettings.cellsInMonthHighlightColor;
+        ? themeColor.cellHighlightColor
+        : _monthViewThemeSettings.cellsInMonthHighlightColor;
     final highlightRadius = isSelected
         ? _monthViewThemeSettings.selectedHighlightRadius
         : hideDaysNotInMonth
-            ? _monthViewThemeSettings.cellsNotInMonthHighlightRadius
-            : _monthViewThemeSettings.cellsInMonthHighlightRadius;
+        ? _monthViewThemeSettings.cellsNotInMonthHighlightRadius
+        : _monthViewThemeSettings.cellsInMonthHighlightRadius;
 
     if (hideDaysNotInMonth) {
       return FilledCell<T>(
@@ -798,9 +806,9 @@ class _MonthPageBuilder<T> extends StatefulWidget {
     required this.physics,
     required this.hideDaysNotInMonth,
     required this.weekDays,
-    Key? key,
+    super.key,
     this.borderColor,
-  }) : super(key: key);
+  });
 
   final double cellRatio;
   final bool showBorder;
@@ -859,13 +867,14 @@ class _MonthPageBuilderState<T> extends State<_MonthPageBuilder<T>> {
         shrinkWrap: true,
         itemBuilder: (context, index) {
           // Hide events if `hideDaysNotInMonth` true
-          final events = widget.hideDaysNotInMonth &&
+          final events =
+              widget.hideDaysNotInMonth &&
                   (monthDays[index].month != widget.date.month)
               ? <CalendarEventData<T>>[]
               : widget.controller.getEventsOnDay(monthDays[index]);
           final isSelected =
               widget.selectedDate?.compareWithoutTime(monthDays[index]) ??
-                  false;
+              false;
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => widget.onCellTap?.call(events, monthDays[index]),
@@ -873,7 +882,8 @@ class _MonthPageBuilderState<T> extends State<_MonthPageBuilder<T>> {
               decoration: BoxDecoration(
                 border: widget.showBorder
                     ? Border.all(
-                        color: widget.borderColor ??
+                        color:
+                            widget.borderColor ??
                             context.monthViewColors.cellBorderColor,
                         width: widget.borderSize,
                       )
@@ -899,16 +909,10 @@ class _MonthPageBuilderState<T> extends State<_MonthPageBuilder<T>> {
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
-      onLongPressStart: (details) => _handleLongPressStart(
-        details,
-        monthDays,
-        rowCount,
-      ),
-      onLongPressMoveUpdate: (details) => _handleLongPressMoveUpdate(
-        details,
-        monthDays,
-        rowCount,
-      ),
+      onLongPressStart: (details) =>
+          _handleLongPressStart(details, monthDays, rowCount),
+      onLongPressMoveUpdate: (details) =>
+          _handleLongPressMoveUpdate(details, monthDays, rowCount),
       onLongPressEnd: (_) => _cancelLongPressTracking(),
       onLongPressCancel: _cancelLongPressTracking,
       child: grid,

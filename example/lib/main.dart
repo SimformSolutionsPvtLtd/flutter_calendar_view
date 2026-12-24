@@ -2,8 +2,7 @@ import 'dart:ui';
 
 import 'package:calendar_view/calendar_view.dart';
 import 'package:example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'localization/calendar_locales.dart';
@@ -46,9 +45,8 @@ class _MyAppState extends State<MyApp> {
               dayViewTheme: isDarkMode
                   ? DayViewThemeData.dark()
                   : DayViewThemeData.light().copyWith(
-                          hourLineColor: AppColors.primary,
-                        )
-                        as DayViewThemeData,
+                      hourLineColor: AppColors.primary,
+                    ) as DayViewThemeData,
               weekViewTheme: isDarkMode
                   ? WeekViewThemeData.dark()
                   : WeekViewThemeData.light(),
@@ -67,9 +65,7 @@ class _MyAppState extends State<MyApp> {
                 themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
                 localizationsDelegates: [
                   AppLocalizations.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
+                  ...GlobalMaterialLocalizations.delegates,
                 ],
                 supportedLocales: [
                   Locale('en', ''),
@@ -83,6 +79,10 @@ class _MyAppState extends State<MyApp> {
                     PointerDeviceKind.touch,
                   },
                 ),
+                // Needed by flutter_colorpicker, which still uses the SDK Material.
+                builder: (context, child) =>
+                    // ignore: deprecated_member_use
+                    MaterialUiCompatibilityBridge(child: child!),
                 home: HomePage(
                   onChangeTheme: (isDark) =>
                       setState(() => isDarkMode = isDark),

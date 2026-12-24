@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../calendar_view.dart';
 
@@ -44,20 +44,18 @@ typedef DetectorBuilder<T extends Object?> = Widget Function({
   required MinuteSlotSize minuteSlotSize,
 });
 
-typedef WeekDayBuilder = Widget Function(
-  int day,
-);
+typedef WeekDayBuilder = Widget Function(int day);
 
 typedef DateWidgetBuilder = Widget Function(DateTime date);
 
 typedef HeaderTitleCallback = Future<void> Function(DateTime date);
 
-typedef WeekNumberBuilder = Widget? Function(
-  DateTime firstDayOfWeek,
-);
+typedef WeekNumberBuilder = Widget? Function(DateTime firstDayOfWeek);
 
 typedef FullDayEventBuilder<T> = Widget Function(
-    List<CalendarEventData<T>> events, DateTime date);
+  List<CalendarEventData<T>> events,
+  DateTime date,
+);
 
 typedef CalendarPageChangeCallBack = void Function(DateTime date, int page);
 
@@ -66,8 +64,10 @@ typedef PageChangeCallback = void Function(
   CalendarEventData event,
 );
 
-typedef StringProvider = String Function(DateTime date,
-    {DateTime? secondaryDate});
+typedef StringProvider = String Function(
+  DateTime date, {
+  DateTime? secondaryDate,
+});
 
 typedef WeekPageHeaderBuilder = Widget Function(
   DateTime startDate,
@@ -75,7 +75,9 @@ typedef WeekPageHeaderBuilder = Widget Function(
 );
 
 typedef TileTapCallback<T extends Object?> = void Function(
-    CalendarEventData<T> event, DateTime date);
+  CalendarEventData<T> event,
+  DateTime date,
+);
 
 typedef TileTapDetailsCallback<T extends Object?> = void Function(
   CalendarEventData<T> event,
@@ -96,7 +98,9 @@ typedef TileDoubleTapDetailsCallback<T extends Object?> = void Function(
 );
 
 typedef CellTapCallback<T extends Object?> = void Function(
-    List<CalendarEventData<T>> events, DateTime date);
+  List<CalendarEventData<T>> events,
+  DateTime date,
+);
 
 typedef DatePressCallback = void Function(DateTime date);
 
@@ -110,11 +114,15 @@ typedef DateTapCallback = void Function(DateTime date);
 typedef TimestampCallback = void Function(DateTime date);
 
 typedef EventFilter<T extends Object?> = List<CalendarEventData<T>> Function(
-    DateTime date, List<CalendarEventData<T>> events);
+  DateTime date,
+  List<CalendarEventData<T>> events,
+);
 
 /// Comparator for sorting events.
 typedef EventSorter<T extends Object?> = int Function(
-    CalendarEventData<T> a, CalendarEventData<T> b);
+  CalendarEventData<T> a,
+  CalendarEventData<T> b,
+);
 
 typedef CustomHourLinePainter = CustomPainter Function(
   Color lineColor,

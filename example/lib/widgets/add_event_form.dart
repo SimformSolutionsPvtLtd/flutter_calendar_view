@@ -1,6 +1,8 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as sdk;
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../constants.dart';
 import '../extension.dart';
@@ -713,13 +715,18 @@ class _AddOrEditEventFormState extends State<AddOrEditEventForm> {
             height: 1.0,
             color: AppColors.bluishGrey,
           ),
-          ColorPicker(
-            displayThumbColor: true,
-            enableAlpha: false,
-            pickerColor: _color,
-            onColorChanged: (c) {
-              color = c;
-            },
+          // flutter_colorpicker still uses the SDK Material, so its dropdown
+          // needs an SDK Material ancestor.
+          sdk.Material(
+            type: sdk.MaterialType.transparency,
+            child: ColorPicker(
+              displayThumbColor: true,
+              enableAlpha: false,
+              pickerColor: _color,
+              onColorChanged: (c) {
+                color = c;
+              },
+            ),
           ),
           Center(
             child: Padding(

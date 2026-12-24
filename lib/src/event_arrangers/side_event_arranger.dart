@@ -7,10 +7,7 @@ part of 'event_arrangers.dart';
 class SideEventArranger<T extends Object?> extends EventArranger<T> {
   /// This class will provide method that will arrange
   /// all the events side by side.
-  const SideEventArranger({
-    this.maxWidth,
-    this.includeEdges = false,
-  });
+  const SideEventArranger({this.maxWidth, this.includeEdges = false});
 
   /// Decides whether events that are overlapping on edge
   /// (ex, event1 has the same end-time as the start-time of event 2)
@@ -44,7 +41,8 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
     final startHourInMinutes = startHour * 60;
 
     List<_SideEventConfigs<T>> _categorizedColumnedEvents(
-        List<CalendarEventData<T>> events) {
+      List<CalendarEventData<T>> events,
+    ) {
       final merged = MergeEventArranger<T>(includeEdges: includeEdges).arrange(
         events: events,
         height: height,
@@ -92,11 +90,13 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
             }
           }
 
-          arranged.add(_SideEventConfigs(
-            columns: maxColumns + 1,
-            event: columnedEvents,
-            sideEvents: sided,
-          ));
+          arranged.add(
+            _SideEventConfigs(
+              columns: maxColumns + 1,
+              event: columnedEvents,
+              sideEvents: sided,
+            ),
+          );
         } else {
           // If this block gets executed that means we have only one event.
           // Return the event as is.
@@ -109,66 +109,78 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
     }
 
     List<OrganizedCalendarEventData<T>> _arrangeEvents(
-        List<_SideEventConfigs<T>> events, double width, double offset) {
+      List<_SideEventConfigs<T>> events,
+      double width,
+      double offset,
+    ) {
       final arranged = <OrganizedCalendarEventData<T>>[];
 
       for (final event in events) {
-        final slotWidth =
-            math.min(width / event.columns, maxWidth ?? double.maxFinite);
+        final slotWidth = math.min(
+          width / event.columns,
+          maxWidth ?? double.maxFinite,
+        );
 
         if (event.event.isNotEmpty) {
-          arranged.addAll(event.event.map((e) {
-            final startTime = e.startTime!;
-            final endTime = e.endTime!;
+          arranged.addAll(
+            event.event.map((e) {
+              final startTime = e.startTime!;
+              final endTime = e.endTime!;
 
-            // Use visible time calculation for multi-day event support
-            final visibleStart =
-                e.getVisibleStartMinutes(calendarViewDate.withoutTime);
-            final visibleEnd =
-                e.getVisibleEndMinutes(calendarViewDate.withoutTime);
+              // Use visible time calculation for multi-day event support
+              final visibleStart = e.getVisibleStartMinutes(
+                calendarViewDate.withoutTime,
+              );
+              final visibleEnd = e.getVisibleEndMinutes(
+                calendarViewDate.withoutTime,
+              );
 
-            // Calculate event times relative to startHour
-            int eventStart = visibleStart - startHourInMinutes;
-            int eventEnd = visibleEnd - startHourInMinutes;
+              // Calculate event times relative to startHour
+              int eventStart = visibleStart - startHourInMinutes;
+              int eventEnd = visibleEnd - startHourInMinutes;
 
-            // Ensure values are within valid range
-            // Clamp to [0, minutesInView] where minutesInView = 1440 - startHourInMinutes
-            eventStart = math.max(0, eventStart);
-            eventEnd = math.max(0, eventEnd); // Prevent negative values
-            eventEnd = math.min(
-              Constants.minutesADay - startHourInMinutes,
-              eventEnd,
-            );
+              // Ensure values are within valid range
+              // Clamp to [0, minutesInView] where minutesInView = 1440 - startHourInMinutes
+              eventStart = math.max(0, eventStart);
+              eventEnd = math.max(0, eventEnd); // Prevent negative values
+              eventEnd = math.min(
+                Constants.minutesADay - startHourInMinutes,
+                eventEnd,
+              );
 
-            final top = eventStart * heightPerMinute;
+              final top = eventStart * heightPerMinute;
 
-            // Calculate visibleMinutes (the total minutes displayed in the view)
-            final visibleMinutes = Constants.minutesADay - (startHourInMinutes);
+              // Calculate visibleMinutes (the total minutes displayed in the view)
+              final visibleMinutes =
+                  Constants.minutesADay - (startHourInMinutes);
 
-            // Check if event ends at or beyond the visible area
-            final bottom = eventEnd >= visibleMinutes
-                ? 0.0 // Event extends to bottom of view
-                : height - eventEnd * heightPerMinute;
+              // Check if event ends at or beyond the visible area
+              final bottom = eventEnd >= visibleMinutes
+                  ? 0.0 // Event extends to bottom of view
+                  : height - eventEnd * heightPerMinute;
 
-            return OrganizedCalendarEventData<T>(
-              left: offset,
-              right: totalWidth - (offset + slotWidth),
-              top: top,
-              bottom: bottom,
-              startDuration: startTime.copyFromMinutes(eventStart),
-              endDuration: endTime.copyFromMinutes(eventEnd),
-              events: [e],
-              calendarViewDate: calendarViewDate,
-            );
-          }));
+              return OrganizedCalendarEventData<T>(
+                left: offset,
+                right: totalWidth - (offset + slotWidth),
+                top: top,
+                bottom: bottom,
+                startDuration: startTime.copyFromMinutes(eventStart),
+                endDuration: endTime.copyFromMinutes(eventEnd),
+                events: [e],
+                calendarViewDate: calendarViewDate,
+              );
+            }),
+          );
         }
 
         if (event.sideEvents.isNotEmpty) {
-          arranged.addAll(_arrangeEvents(
-            event.sideEvents,
-            math.max(0, width - slotWidth),
-            slotWidth + offset,
-          ));
+          arranged.addAll(
+            _arrangeEvents(
+              event.sideEvents,
+              math.max(0, width - slotWidth),
+              slotWidth + offset,
+            ),
+          );
         }
       }
 
@@ -183,13 +195,17 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
   }
 
   List<CalendarEventData<T>> _extractSingleColumnEvents(
-      List<CalendarEventData<T>> events, int end, DateTime calendarViewDate) {
+    List<CalendarEventData<T>> events,
+    int end,
+    DateTime calendarViewDate,
+  ) {
     final calendarDate = calendarViewDate.withoutTime;
 
     // Find the longest visible event on this calendar date
     final longestEvent = events.fold<CalendarEventData<T>>(
       events.first,
-      (e1, e2) => e1.getVisibleDuration(calendarDate) >
+      (e1, e2) =>
+          e1.getVisibleDuration(calendarDate) >
               e2.getVisibleDuration(calendarDate)
           ? e1
           : e2,
@@ -221,15 +237,16 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
 
         for (final columnedEvent in columnedEvents) {
           // Get visible time range for columnedEvent on this calendar date
-          final columnedStart =
-              columnedEvent.getVisibleStartMinutes(calendarDate);
+          final columnedStart = columnedEvent.getVisibleStartMinutes(
+            calendarDate,
+          );
           final columnedEnd = columnedEvent.getVisibleEndMinutes(calendarDate);
 
           // Check for overlap
           final overlaps =
               (eventStart < columnedEnd && eventEnd > columnedStart) ||
-                  (includeEdges &&
-                      (eventStart == columnedEnd || eventEnd == columnedStart));
+              (includeEdges &&
+                  (eventStart == columnedEnd || eventEnd == columnedStart));
 
           if (overlaps) {
             hasOverlap = true;
@@ -241,9 +258,7 @@ class SideEventArranger<T extends Object?> extends EventArranger<T> {
           searchEvents.remove(event);
         } else {
           final diff = eventStart - endMinutes;
-          mappings.addAll({
-            diff: event,
-          });
+          mappings.addAll({diff: event});
         }
       }
 

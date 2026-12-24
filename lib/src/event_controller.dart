@@ -4,7 +4,7 @@
 
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calendar_view.dart';
 
@@ -26,8 +26,8 @@ class EventController<T extends Object?> extends ChangeNotifier {
     /// This allows for custom sorting of events.
     /// By default, events are sorted in a start time wise order.
     EventSorter<T>? eventSorter,
-  })  : _eventFilter = eventFilter,
-        _calendarData = CalendarData(eventSorter: eventSorter);
+  }) : _eventFilter = eventFilter,
+       _calendarData = CalendarData(eventSorter: eventSorter);
 
   //#region Private Fields
   EventFilter<T>? _eventFilter;
@@ -45,9 +45,10 @@ class EventController<T extends Object?> extends ChangeNotifier {
   // Note: Do not use this getter inside of EventController class.
   // use _eventList instead.
   /// Returns list of [CalendarEventData<T>] stored in this controller.
-  @Deprecated('This is deprecated and will be removed in next major release. '
-      'Use allEvents instead.')
-
+  @Deprecated(
+    'This is deprecated and will be removed in next major release. '
+    'Use allEvents instead.',
+  )
   /// Lists all the events that are added in the Controller.
   ///
   /// NOTE: This field is deprecated. use [allEvents] instead.
@@ -173,13 +174,17 @@ class EventController<T extends Object?> extends ChangeNotifier {
   ///
   /// To get full day events exclusively, check [getFullDayEvent] method.
   ///
-  List<CalendarEventData<T>> getEventsOnDay(DateTime date,
-      {bool includeFullDayEvents = true}) {
+  List<CalendarEventData<T>> getEventsOnDay(
+    DateTime date, {
+    bool includeFullDayEvents = true,
+  }) {
     //ignore: deprecated_member_use_from_same_package
     if (_eventFilter != null) return _eventFilter!.call(date, this.events);
 
-    return _calendarData.getEventsOnDay(date.withoutTime,
-        includeFullDayEvents: includeFullDayEvents);
+    return _calendarData.getEventsOnDay(
+      date.withoutTime,
+      includeFullDayEvents: includeFullDayEvents,
+    );
   }
 
   /// Returns repeated events on given date.
@@ -202,35 +207,36 @@ class EventController<T extends Object?> extends ChangeNotifier {
   }
   //#endregion
 
-//#region Private Methods
+  //#region Private Methods
   void _deleteCurrentEvent(DateTime date, CalendarEventData<T> event) {
     final excludeDates = event.recurrenceSettings?.excludeDates ?? []
       ..add(date);
-    final updatedRecurrenceSettings =
-        event.recurrenceSettings?.copyWith(excludeDates: excludeDates);
-    final updatedEvent =
-        event.copyWith(recurrenceSettings: updatedRecurrenceSettings);
+    final updatedRecurrenceSettings = event.recurrenceSettings?.copyWith(
+      excludeDates: excludeDates,
+    );
+    final updatedEvent = event.copyWith(
+      recurrenceSettings: updatedRecurrenceSettings,
+    );
     update(event, updatedEvent);
   }
 
   /// If the selected date to delete the event is the same as the event's start date, delete all recurrences.
   /// Otherwise, delete the event on the selected date and all subsequent recurrences.
   void _deleteFollowingEvents(DateTime date, CalendarEventData<T> event) {
-    final newEndDate = date.subtract(
-      const Duration(days: 1),
-    );
+    final newEndDate = date.subtract(const Duration(days: 1));
     final updatedRecurrenceSettings = event.recurrenceSettings?.copyWith(
       endDate: newEndDate,
     );
     if (date == event.date) {
       remove(event);
     } else {
-      final updatedEvent =
-          event.copyWith(recurrenceSettings: updatedRecurrenceSettings);
+      final updatedEvent = event.copyWith(
+        recurrenceSettings: updatedRecurrenceSettings,
+      );
       update(event, updatedEvent);
     }
   }
-//#endregion
+  //#endregion
 }
 
 /// Stores the list of the calendar events.
@@ -242,9 +248,7 @@ class EventController<T extends Object?> extends ChangeNotifier {
 ///
 class CalendarData<T extends Object?> {
   /// Creates a new instance of [CalendarData].
-  CalendarData({
-    EventSorter<T>? eventSorter,
-  }) : _eventSorter = eventSorter;
+  CalendarData({EventSorter<T>? eventSorter}) : _eventSorter = eventSorter;
 
   //#region Private Fields
   final EventSorter<T>? _eventSorter;
@@ -262,17 +266,13 @@ class CalendarData<T extends Object?> {
   final _singleDayEvents = <DateTime, List<CalendarEventData<T>>>{};
 
   UnmodifiableMapView<DateTime, UnmodifiableListView<CalendarEventData<T>>>
-      get singleDayEvents => UnmodifiableMapView(
-            Map.fromIterable(
-              _singleDayEvents.keys.map((key) {
-                return MapEntry(
-                    key,
-                    UnmodifiableListView(
-                      _singleDayEvents[key] ?? [],
-                    ));
-              }),
-            ),
-          );
+  get singleDayEvents => UnmodifiableMapView(
+    Map.fromIterable(
+      _singleDayEvents.keys.map((key) {
+        return MapEntry(key, UnmodifiableListView(_singleDayEvents[key] ?? []));
+      }),
+    ),
+  );
 
   /// Stores all the ranging events in a list
   ///
@@ -321,8 +321,10 @@ class CalendarData<T extends Object?> {
   }
 
   void addEvent(CalendarEventData<T> event) {
-    assert(event.endDate.difference(event.date).inDays >= 0,
-        'The end date must be greater or equal to the start date');
+    assert(
+      event.endDate.difference(event.date).inDays >= 0,
+      'The end date must be greater or equal to the start date',
+    );
 
     // TODO: improve this...
     if (_eventList.contains(event)) return;
@@ -394,7 +396,9 @@ class CalendarData<T extends Object?> {
   }
 
   void updateEvent(
-      CalendarEventData<T> oldEvent, CalendarEventData<T> newEvent) {
+    CalendarEventData<T> oldEvent,
+    CalendarEventData<T> newEvent,
+  ) {
     removeEvent(oldEvent);
     addEvent(newEvent);
   }
@@ -455,8 +459,9 @@ class CalendarData<T extends Object?> {
   }) {
     // Adjust weekday to zero-based indexing and
     // check if date’s weekday is in the recurrence weekdays
-    final isMatchingWeekday =
-        recurrenceSettings.weekdays.contains(currentDate.weekday - 1);
+    final isMatchingWeekday = recurrenceSettings.weekdays.contains(
+      currentDate.weekday - 1,
+    );
     final recurrenceEndDate = recurrenceSettings.endDate;
 
     if (!isMatchingWeekday) {
@@ -537,17 +542,20 @@ class CalendarData<T extends Object?> {
         );
       case RepeatFrequency.yearly:
         return _isYearlyRecurrence(
-            currentDate: currentDate,
-            startDate: eventStartDate,
-            recurrenceSettings: recurrenceSettings);
+          currentDate: currentDate,
+          startDate: eventStartDate,
+          recurrenceSettings: recurrenceSettings,
+        );
     }
   }
 
   //#endregion
 
   //#region Data Fetch Methods
-  List<CalendarEventData<T>> getEventsOnDay(DateTime date,
-      {bool includeFullDayEvents = true}) {
+  List<CalendarEventData<T>> getEventsOnDay(
+    DateTime date, {
+    bool includeFullDayEvents = true,
+  }) {
     final events = <CalendarEventData<T>>[];
 
     if (_singleDayEvents[date] != null) {
@@ -574,9 +582,11 @@ class CalendarData<T extends Object?> {
     // Inside event arranger we require all the events to be sorted
     // based on start time.
     //If not sorted it will create overlapping events in the arranger.
-    events.sort((a, b) =>
-        (a.startTime?.getTotalMinutes ?? 0) -
-        (b.startTime?.getTotalMinutes ?? 0));
+    events.sort(
+      (a, b) =>
+          (a.startTime?.getTotalMinutes ?? 0) -
+          (b.startTime?.getTotalMinutes ?? 0),
+    );
     return events;
   }
 

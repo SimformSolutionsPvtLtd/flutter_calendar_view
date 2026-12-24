@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../calendar_view.dart';
 import '../constants.dart';
@@ -13,13 +13,13 @@ class CircularCell extends StatelessWidget {
   /// For a proper view, use [CircularCell] with a [MonthViewStyle.cellAspectRatio].
   const CircularCell({
     required this.date,
-    Key? key,
+    super.key,
     this.events = const [],
     this.shouldHighlight = false,
     this.backgroundColor = Colors.blue,
     this.highlightedTitleColor = Constants.white,
     this.titleColor = Constants.black,
-  }) : super(key: key);
+  });
 
   /// Date of cell.
   final DateTime date;
@@ -62,7 +62,7 @@ class FilledCell<T extends Object?> extends StatelessWidget {
   const FilledCell({
     required this.date,
     required this.events,
-    Key? key,
+    super.key,
     this.isInMonth = false,
     this.hideDaysNotInMonth = true,
     this.shouldHighlight = false,
@@ -80,7 +80,7 @@ class FilledCell<T extends Object?> extends StatelessWidget {
     this.dateStringBuilder,
     this.onTileDoubleTap,
     this.multipleDateSelectionColor,
-  }) : super(key: key);
+  });
 
   /// Date of current cell.
   final DateTime date;
@@ -155,8 +155,9 @@ class FilledCell<T extends Object?> extends StatelessWidget {
                 if (!(!isInMonth && hideDaysNotInMonth))
                   CircleAvatar(
                     radius: highlightRadius,
-                    backgroundColor:
-                        shouldHighlight ? highlightColor : Colors.transparent,
+                    backgroundColor: shouldHighlight
+                        ? highlightColor
+                        : Colors.transparent,
                     child: Text(
                       dateStringBuilder?.call(date) ??
                           PackageStrings.localizeNumber(date.day),
@@ -197,24 +198,24 @@ class FilledCell<T extends Object?> extends StatelessWidget {
                               onTapUp: onTileTapDetails == null
                                   ? null
                                   : (details) => onTileTapDetails?.call(
-                                        events[index],
-                                        date,
-                                        details,
-                                      ),
+                                      events[index],
+                                      date,
+                                      details,
+                                    ),
                               onLongPressStart: onTileLongTapDetails == null
                                   ? null
                                   : (details) => onTileLongTapDetails?.call(
-                                        events[index],
-                                        date,
-                                        details,
-                                      ),
+                                      events[index],
+                                      date,
+                                      details,
+                                    ),
                               onDoubleTapDown: onTileDoubleTapDetails == null
                                   ? null
                                   : (details) => onTileDoubleTapDetails?.call(
-                                        events[index],
-                                        date,
-                                        details,
-                                      ),
+                                      events[index],
+                                      date,
+                                      details,
+                                    ),
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: events[index].color,
@@ -233,7 +234,8 @@ class FilledCell<T extends Object?> extends StatelessWidget {
                                         events[index].title,
                                         overflow: TextOverflow.clip,
                                         maxLines: 1,
-                                        style: events[index].titleStyle ??
+                                        style:
+                                            events[index].titleStyle ??
                                             TextStyle(
                                               color: events[index].color.accent,
                                               fontSize: 12,
@@ -268,13 +270,13 @@ class WeekDayTile extends StatefulWidget {
   /// Title for week day in month view.
   const WeekDayTile({
     required this.dayIndex,
-    Key? key,
+    super.key,
     this.backgroundColor,
     this.borderColor,
     this.displayBorder = true,
     this.textStyle,
     this.weekDayStringBuilder,
-  }) : super(key: key);
+  });
 
   /// Index of week day.
   final int dayIndex;
@@ -318,7 +320,8 @@ class _WeekDayTileState extends State<WeekDayTile> {
       child: Text(
         widget.weekDayStringBuilder?.call(widget.dayIndex) ??
             PackageStrings.currentLocale.weekdays[widget.dayIndex],
-        style: widget.textStyle ??
+        style:
+            widget.textStyle ??
             TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w500,

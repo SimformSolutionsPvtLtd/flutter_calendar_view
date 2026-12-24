@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style license
 // that can be found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../components/_internal_components.dart';
 import '../components/event_scroll_notifier.dart';
@@ -176,7 +176,7 @@ class InternalMultiDayViewPage<T extends Object?> extends StatefulWidget {
 
   /// A single page for week view.
   const InternalMultiDayViewPage({
-    Key? key,
+    super.key,
     required this.showVerticalLine,
     required this.weekTitleHeight,
     required this.weekDayBuilder,
@@ -226,7 +226,7 @@ class InternalMultiDayViewPage<T extends Object?> extends StatefulWidget {
     this.lastScrollOffset = 0.0,
     this.keepScrollOffset = false,
     this.showMutliDayBottomLine = true,
-  }) : super(key: key);
+  });
 
   @override
   _InternalMultiDayViewPageState<T> createState() =>
@@ -254,7 +254,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
       final currentOffset = scrollController.hasClients
           ? scrollController.offset
           : widget.lastScrollOffset;
-      final scaledOffset = currentOffset *
+      final scaledOffset =
+          currentOffset *
           widget.heightPerMinute /
           (oldWidget.heightPerMinute > 0 ? oldWidget.heightPerMinute : 1.0);
       scrollController.prepareZoomJump(scaledOffset);
@@ -298,7 +299,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                 children: [
                   SizedBox(
                     height: widget.weekTitleHeight,
-                    width: widget.timeLineWidth +
+                    width:
+                        widget.timeLineWidth +
                         widget.hourIndicatorSettings.offset,
                     child: widget.weekNumberBuilder.call(filteredDates[0]),
                   ),
@@ -307,11 +309,9 @@ class _InternalMultiDayViewPageState<T extends Object?>
                     (index) => SizedBox(
                       height: widget.weekTitleHeight,
                       width: widget.weekTitleWidth,
-                      child: widget.weekDayBuilder(
-                        filteredDates[index],
-                      ),
+                      child: widget.weekDayBuilder(filteredDates[index]),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -329,17 +329,15 @@ class _InternalMultiDayViewPageState<T extends Object?>
             child: Container(
               decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(
-                    color: themeColor.borderColor,
-                    width: 2,
-                  ),
+                  bottom: BorderSide(color: themeColor.borderColor, width: 2),
                 ),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: widget.timeLineWidth +
+                    width:
+                        widget.timeLineWidth +
                         widget.hourIndicatorSettings.offset,
                     child: widget.fullDayHeaderTitle.isNotEmpty
                         ? Padding(
@@ -358,22 +356,20 @@ class _InternalMultiDayViewPageState<T extends Object?>
                           )
                         : SizedBox.shrink(),
                   ),
-                  ...List.generate(
-                    filteredDates.length,
-                    (index) {
-                      final fullDayEventList = widget.controller
-                          .getFullDayEvent(filteredDates[index]);
-                      return Container(
-                        width: widget.weekTitleWidth,
-                        child: fullDayEventList.isEmpty
-                            ? null
-                            : widget.fullDayEventBuilder.call(
-                                fullDayEventList,
-                                widget.dates[index],
-                              ),
-                      );
-                    },
-                  )
+                  ...List.generate(filteredDates.length, (index) {
+                    final fullDayEventList = widget.controller.getFullDayEvent(
+                      filteredDates[index],
+                    );
+                    return Container(
+                      width: widget.weekTitleWidth,
+                      child: fullDayEventList.isEmpty
+                          ? null
+                          : widget.fullDayEventBuilder.call(
+                              fullDayEventList,
+                              widget.dates[index],
+                            ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -381,9 +377,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
           Expanded(
             // Fix to ===> scroll controller exception
             child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context).copyWith(
-                scrollbars: widget.keepScrollOffset,
-              ),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: widget.keepScrollOffset),
               child: SingleChildScrollView(
                 controller: widget.keepScrollOffset
                     ? scrollController
@@ -418,7 +413,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                           painter: HalfHourLinePainter(
                             lineColor: themeColor.halfHourLineColor,
                             lineHeight: widget.halfHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.halfHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -440,7 +436,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                             lineColor: themeColor.quarterHourLineColor,
                             lineHeight:
                                 widget.quarterHourIndicatorSettings.height,
-                            offset: widget.timeLineWidth +
+                            offset:
+                                widget.timeLineWidth +
                                 widget.quarterHourIndicatorSettings.offset,
                             minuteHeight: widget.heightPerMinute,
                             lineStyle:
@@ -448,7 +445,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                             dashWidth:
                                 widget.quarterHourIndicatorSettings.dashWidth,
                             dashSpaceWidth: widget
-                                .quarterHourIndicatorSettings.dashSpaceWidth,
+                                .quarterHourIndicatorSettings
+                                .dashSpaceWidth,
                             textDirection: direction,
                           ),
                         ),
@@ -469,14 +467,14 @@ class _InternalMultiDayViewPageState<T extends Object?>
                                           border: Border(
                                             right:
                                                 direction == TextDirection.ltr
-                                                    ? BorderSide(
-                                                        color: themeColor
-                                                            .verticalLinesColor,
-                                                        width: widget
-                                                            .hourIndicatorSettings
-                                                            .height,
-                                                      )
-                                                    : BorderSide.none,
+                                                ? BorderSide(
+                                                    color: themeColor
+                                                        .verticalLinesColor,
+                                                    width: widget
+                                                        .hourIndicatorSettings
+                                                        .height,
+                                                  )
+                                                : BorderSide.none,
                                             left: direction == TextDirection.rtl
                                                 ? BorderSide(
                                                     color: themeColor
@@ -513,18 +511,20 @@ class _InternalMultiDayViewPageState<T extends Object?>
                                         scrollNotifier:
                                             widget.scrollConfiguration,
                                         startHour: widget.startHour,
-                                        events:
-                                            widget.controller.getEventsOnDay(
-                                          filteredDates[index],
-                                          includeFullDayEvents: false,
-                                        ),
+                                        events: widget.controller
+                                            .getEventsOnDay(
+                                              filteredDates[index],
+                                              includeFullDayEvents: false,
+                                            ),
                                         heightPerMinute: widget.heightPerMinute,
                                         endHour: widget.endHour,
                                       ),
-                                      if (widget.liveTimeIndicatorSettings
+                                      if (widget
+                                                  .liveTimeIndicatorSettings
                                                   .height >
                                               0 &&
-                                          widget.liveTimeIndicatorSettings
+                                          widget
+                                              .liveTimeIndicatorSettings
                                               .onlyShowToday)
                                         LiveTimeIndicator(
                                           liveTimeIndicatorSettings:
@@ -544,7 +544,7 @@ class _InternalMultiDayViewPageState<T extends Object?>
                                     ],
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ),
@@ -555,8 +555,9 @@ class _InternalMultiDayViewPageState<T extends Object?>
                         height: widget.height,
                         timeLineOffset: widget.timeLineOffset,
                         timeLineBuilder: widget.timeLineBuilder,
-                        pageDate:
-                            widget.dates.isEmpty ? null : widget.dates.first,
+                        pageDate: widget.dates.isEmpty
+                            ? null
+                            : widget.dates.first,
                         startHour: widget.startHour,
                         showHalfHours: widget.showHalfHours,
                         showQuarterHours: widget.showQuarterHours,
@@ -576,7 +577,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                             onlyShowToday:
                                 widget.liveTimeIndicatorSettings.onlyShowToday,
                             timeStringBuilder: widget
-                                .liveTimeIndicatorSettings.timeStringBuilder,
+                                .liveTimeIndicatorSettings
+                                .timeStringBuilder,
                             showBullet:
                                 widget.liveTimeIndicatorSettings.showBullet,
                             showTime: widget.liveTimeIndicatorSettings.showTime,
@@ -589,7 +591,8 @@ class _InternalMultiDayViewPageState<T extends Object?>
                                 .liveTimeIndicatorSettings
                                 .timeBackgroundViewWidth,
                             currentTimeProvider: widget
-                                .liveTimeIndicatorSettings.currentTimeProvider,
+                                .liveTimeIndicatorSettings
+                                .currentTimeProvider,
                           ),
                           width: widget.width,
                           height: widget.height,

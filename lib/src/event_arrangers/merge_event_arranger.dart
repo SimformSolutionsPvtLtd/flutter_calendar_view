@@ -9,9 +9,7 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
   /// events. and that will act like one single event.
   /// [OrganizedCalendarEventData.events] will gives
   /// list of all the combined events.
-  const MergeEventArranger({
-    this.includeEdges = true,
-  });
+  const MergeEventArranger({this.includeEdges = true});
 
   /// Decides whether events that are overlapping on edge
   /// (ex, event1 has the same end-time as the start-time of event 2)
@@ -56,10 +54,11 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
           assert(() {
             try {
               debugPrint(
-                  "Failed to add event because of one of the given reasons: "
-                  "\n1. Start time or end time might be null"
-                  "\n2. endTime occurs before or at the same time as startTime."
-                  "\nEvent data: \n$event\n");
+                "Failed to add event because of one of the given reasons: "
+                "\n1. Start time or end time might be null"
+                "\n2. endTime occurs before or at the same time as startTime."
+                "\nEvent data: \n$event\n",
+              );
             } catch (e) {} // ignore:empty_catches
 
             return true;
@@ -81,11 +80,10 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
       // Clamp to [0, minutesInView] where minutesInView = 1440 - startHourInMinutes
       eventStart = math.max(0, eventStart);
       eventEnd = math.max(
-          0, eventEnd); // Prevent negative values from midnight handling
-      eventEnd = math.min(
-        Constants.minutesADay - startHourInMinutes,
+        0,
         eventEnd,
-      );
+      ); // Prevent negative values from midnight handling
+      eventEnd = math.min(Constants.minutesADay - startHourInMinutes, eventEnd);
 
       final arrangeEventLen = arrangedEvents.length;
 
@@ -98,11 +96,15 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
 
         final arrangedEventEnd =
             arrangedEvents[i].endDuration.getTotalMinutes == 0
-                ? Constants.minutesADay
-                : arrangedEvents[i].endDuration.getTotalMinutes;
+            ? Constants.minutesADay
+            : arrangedEvents[i].endDuration.getTotalMinutes;
 
         if (_checkIsOverlapping(
-            arrangedEventStart, arrangedEventEnd, eventStart, eventEnd)) {
+          arrangedEventStart,
+          arrangedEventEnd,
+          eventStart,
+          eventEnd,
+        )) {
           overlappingIndices.add(i);
         }
       }
@@ -144,11 +146,13 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
               arrangedEventData.startDuration.getTotalMinutes;
           final arrangedEventEnd =
               arrangedEventData.endDuration.getTotalMinutes == 0
-                  ? Constants.minutesADay
-                  : arrangedEventData.endDuration.getTotalMinutes;
+              ? Constants.minutesADay
+              : arrangedEventData.endDuration.getTotalMinutes;
 
-          mergedStartDuration =
-              math.min(mergedStartDuration, arrangedEventStart);
+          mergedStartDuration = math.min(
+            mergedStartDuration,
+            arrangedEventStart,
+          );
           mergedEndDuration = math.max(mergedEndDuration, arrangedEventEnd);
           mergedEvents.addAll(arrangedEventData.events);
         }
@@ -188,7 +192,8 @@ class MergeEventArranger<T extends Object?> extends EventArranger<T> {
   }
 
   bool _checkIsOverlapping(int eStart1, int eEnd1, int eStart2, int eEnd2) {
-    final result = (eStart1 >= eStart2 && eStart1 < eEnd2) ||
+    final result =
+        (eStart1 >= eStart2 && eStart1 < eEnd2) ||
         (eEnd1 > eStart2 && eEnd1 <= eEnd2) ||
         (eStart2 >= eStart1 && eStart2 < eEnd1) ||
         (eEnd2 > eStart1 && eEnd2 <= eEnd1) ||

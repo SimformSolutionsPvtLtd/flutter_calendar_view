@@ -5,7 +5,7 @@
 // ignore_for_file: deprecated_member_use_from_same_package
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../calendar_view.dart';
 import '../../constants.dart';
@@ -78,7 +78,7 @@ class CalendarPageHeader extends StatelessWidget {
   /// Common header for month and day view In this header user can define format
   /// in which date will be displayed by providing [dateStringBuilder] function.
   const CalendarPageHeader({
-    Key? key,
+    super.key,
     required this.date,
     this.dateStringBuilder,
     this.titleBuilder,
@@ -92,21 +92,19 @@ class CalendarPageHeader extends StatelessWidget {
     this.backgroundColor = Constants.headerBackground,
     @Deprecated("Use HeaderStyle to provide icon color") this.iconColor,
     this.headerStyle = const HeaderStyle(),
-  })  : assert(
-            titleBuilder != null || dateStringBuilder != null,
-            'titleBuilder and dateStringBuilder '
-            'can not be null at the same time'),
-        super(key: key);
+  }) : assert(
+         titleBuilder != null || dateStringBuilder != null,
+         'titleBuilder and dateStringBuilder '
+         'can not be null at the same time',
+       );
 
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: headerStyle.headerMargin,
       padding: headerStyle.headerPadding,
-      decoration: headerStyle.decoration ??
-          BoxDecoration(
-            color: backgroundColor,
-          ),
+      decoration:
+          headerStyle.decoration ?? BoxDecoration(color: backgroundColor),
       clipBehavior: Clip.antiAlias,
       child: Row(
         mainAxisSize: headerStyle.mainAxisSize,
@@ -117,16 +115,19 @@ class CalendarPageHeader extends StatelessWidget {
               absorbing: !showPreviousIcon,
               child: Opacity(
                 opacity: showPreviousIcon ? 1 : 0,
-                child: headerStyle.leftIconConfig!.icon?.call(context) ??
+                child:
+                    headerStyle.leftIconConfig!.icon?.call(context) ??
                     IconButton(
                       onPressed: onPreviousDay,
                       splashColor: Colors.transparent,
                       focusColor: Colors.transparent,
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
-                      padding: headerStyle.leftIconPadding ??
+                      padding:
+                          headerStyle.leftIconPadding ??
                           headerStyle.leftIconConfig!.padding,
-                      icon: headerStyle.leftIcon ??
+                      icon:
+                          headerStyle.leftIcon ??
                           Icon(
                             Icons.chevron_left,
                             size: headerStyle.leftIconConfig!.size,
@@ -147,8 +148,10 @@ class CalendarPageHeader extends StatelessWidget {
                     onTap: onTitleTapped,
                     child: DefaultTextStyle.merge(
                       child: Text(
-                        dateStringBuilder?.call(date,
-                                secondaryDate: secondaryDate) ??
+                        dateStringBuilder?.call(
+                              date,
+                              secondaryDate: secondaryDate,
+                            ) ??
                             '',
                         textAlign: headerStyle.titleAlign,
                         style: headerStyle.headerTextStyle,
@@ -162,16 +165,19 @@ class CalendarPageHeader extends StatelessWidget {
               absorbing: !showNextIcon,
               child: Opacity(
                 opacity: showNextIcon ? 1 : 0,
-                child: headerStyle.rightIconConfig!.icon?.call(context) ??
+                child:
+                    headerStyle.rightIconConfig!.icon?.call(context) ??
                     IconButton(
                       onPressed: onNextDay,
                       splashColor: Colors.transparent,
                       focusColor: Colors.transparent,
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
-                      padding: headerStyle.rightIconPadding ??
+                      padding:
+                          headerStyle.rightIconPadding ??
                           headerStyle.rightIconConfig!.padding,
-                      icon: headerStyle.rightIcon ??
+                      icon:
+                          headerStyle.rightIcon ??
                           Icon(
                             Icons.chevron_right,
                             size: headerStyle.rightIconConfig?.size,

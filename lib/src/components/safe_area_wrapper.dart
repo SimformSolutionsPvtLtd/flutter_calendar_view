@@ -1,18 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class SafeAreaWrapper extends SafeArea {
   SafeAreaWrapper({
     SafeAreaOption option = const SafeAreaOption(),
-    required Widget child,
+    required super.child,
   }) : super(
-          left: option.left,
-          top: option.top,
-          right: option.right,
-          bottom: option.bottom,
-          minimum: option.minimum,
-          maintainBottomViewPadding: option.maintainBottomViewPadding,
-          child: child,
-        );
+         left: option.left,
+         top: option.top,
+         right: option.right,
+         bottom: option.bottom,
+         minimum: option.minimum,
+         maintainBottomViewPadding: option.maintainBottomViewPadding,
+       );
 }
 
 class SafeAreaOption {
